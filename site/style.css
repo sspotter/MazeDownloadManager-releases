@@ -182,13 +182,18 @@ pre code{background:none;padding:0;color:inherit;white-space:pre-wrap}
 .more{display:table;margin:1.1rem 0 1.3rem;font-size:1.125rem}
 .lead{font-size:1.25rem;line-height:1.45}
 .small .hero .lead{margin-top:2rem}
-.jump{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;margin-top:1.6rem}
-.jump a{display:block;padding:.4rem 0;font-weight:700}
+.cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(14.5rem,1fr));gap:2.4rem 1.5rem;margin-top:3rem}
+.cards a{display:block;position:relative;text-decoration:none;color:#fff}
+.cards img{display:block;width:100%;height:auto;border-radius:.5rem;box-shadow:0 0 0 1px rgb(255 255 255/.18);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.cards a:hover img,.cards a:focus-visible img{transform:translateY(-.3rem);box-shadow:0 0 0 3px var(--green)}
+.cards strong{display:block;margin-top:.85rem;font-size:1.15rem;line-height:1.25}
+.cards span{display:block;margin-top:.15rem;color:var(--pale)}
+.cards b{display:block;margin-top:.15rem;color:var(--green)}
 .feat{background:#fff;padding-block:7rem}
 .feat.paper{background:var(--paper)}.feat.dark{background:var(--navy)}
 .feat .lead{margin-top:1.2rem}
 .row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2rem 4.5rem;align-items:center;margin-top:5rem}
-.row:nth-of-type(even):not(.big)>div{order:1}
+.row:nth-of-type(odd):not(.big) figcaption{order:1}
 .row:nth-of-type(even):not(.big){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
 .row.big{grid-template-columns:minmax(0,1fr)}
 .row.big img{width:100%}
@@ -209,7 +214,7 @@ pre code{background:none;padding:0;color:inherit;white-space:pre-wrap}
   .dl .hero figure{display:none}
   .hero figure{position:relative;left:auto;right:auto;top:auto;margin:3rem var(--g) 0 var(--col)}
   .browser .txt,.season .in,.phone .in,.none .cols,.none .lang,.steps,.row,.row:nth-of-type(even):not(.big){grid-template-columns:minmax(0,1fr)}
-  .row:nth-of-type(even):not(.big)>div{order:0}.row{margin-top:4rem}
+  .row:nth-of-type(odd):not(.big) figcaption{order:0}.row{margin-top:4rem}
   .browser{padding-top:6rem}
   .season .pick{grid-column:1;grid-row:auto;margin-top:2.5rem}
   .season .run{margin-right:0}
@@ -225,6 +230,7 @@ pre code{background:none;padding:0;color:inherit;white-space:pre-wrap}
   .nav{gap:1rem;padding-top:1.1rem}
   .row .wide{width:calc(100vw - 2*var(--g))}
   .feat{padding-block:5rem}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem 1rem}.cards strong{margin-top:.6rem;font-size:1.0625rem}.cards span{display:none}
   /* pictures use the whole width: the arrow passes behind them */
   .hero figure,.wide{margin-left:calc(var(--g) - var(--col))!important}
   .hero figure{margin-left:var(--g)!important}

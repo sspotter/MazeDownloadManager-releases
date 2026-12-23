@@ -64,3 +64,21 @@
     if (k < 1) requestAnimationFrame(out);
   })(t0);
 })();
+
+// Back to the top: the logo, past the first screen. It turns over so its arrow points up.
+(() => {
+  const up = document.createElement("button");
+  up.className = "up";
+  up.type = "button";
+  up.setAttribute("aria-label", "Back to top");
+  up.title = "Back to top";
+  up.innerHTML = '<svg viewBox="50 60 220 220" aria-hidden="true"><path stroke="#fff" d="M80 206V87l80 75 80-75v119"/><path stroke="#57cc5a" d="M160 177v76m-30-31l30 31 31-31"/></svg>';
+  up.onclick = () => {
+    scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    up.blur();
+  };
+  const show = () => up.classList.toggle("on", scrollY > innerHeight * 0.8);
+  document.body.append(up);
+  addEventListener("scroll", show, { passive: true });
+  show();
+})();

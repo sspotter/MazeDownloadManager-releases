@@ -46,11 +46,10 @@ a:hover{text-decoration-thickness:.16em}
 .in{position:relative;z-index:2;padding-left:var(--col);padding-right:var(--g)}
 .spine{position:absolute;z-index:1;pointer-events:none;left:calc(var(--spine) - var(--stroke)/2);width:var(--stroke);top:calc(var(--top) + var(--hero)*.5);bottom:1.4rem}
 .spine i{position:absolute;inset:0;border-radius:99px}
-.track{background:#8ea6cc;opacity:.28}
 .fill{background:var(--green);transform-origin:50% 0}
 .tip{position:absolute;left:50%;bottom:0;width:calc(var(--hero)*.45);margin-left:calc(var(--hero)*-.225);fill:none;stroke:var(--green);stroke-width:30;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .js .tip{bottom:auto;top:0;margin-top:calc(var(--hero)*-.27)}
-.js .fill,.js .tip{will-change:transform}
+.js .fill,.js .tip{will-change:transform;transform:scale(1,0)} /* nothing under the M until site.js draws it */
 
 /* hero */
 .hero{padding-top:var(--top);padding-bottom:6.5rem;overflow:clip}

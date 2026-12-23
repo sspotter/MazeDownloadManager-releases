@@ -1,9 +1,10 @@
-// The arrow follows the scroll down to the download button, and the progress window's nine real
-// screenshots step with it. Without this script the arrow is drawn whole and one screenshot shows.
+// On the home page only the M shows at first: scrolling draws the arrow out of it, down to the
+// download button. The short pages' arrow draws itself once, to the button beside it. The progress
+// window's nine real screenshots step with the scroll. With reduced motion, or without scripts, the
+// arrow is there whole and one screenshot shows.
 (() => {
   const spine = document.querySelector(".spine");
   if (!spine || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.documentElement.classList.add("js");
   const fill = spine.querySelector(".fill"), tip = spine.querySelector(".tip");
   const eight = document.querySelector(".eight");
   const frames = eight ? [...eight.querySelectorAll(".frames img")] : [];
@@ -19,6 +20,7 @@
   };
   fit();
   let queued = false, shown = -1, drop = 0;
+  const tipFull = tip.getBoundingClientRect().width || 40;
 
   function draw() {
     queued = false;
@@ -27,11 +29,12 @@
     const max = document.documentElement.scrollHeight - vh;
     const left = max - scrollY;
     const rest = vh * 0.8;
+    if (eight) drop = Math.min(1, scrollY / (vh * 0.5));
     const y = Math.min(box.height, Math.max(0, rest - box.top) * drop);
     const end = left < vh * 0.5 ? box.height - (box.height - y) * (left / (vh * 0.5)) : y;
     const h = Math.min(box.height, end);
     fill.style.transform = `scaleY(${h / box.height})`;
-    tip.style.transform = `translateY(${h}px)`;
+    tip.style.transform = `translateY(${h}px) scale(${Math.min(1, h / tipFull)})`;
     if (frames.length && document.documentElement.classList.contains("scrub")) {
       const e = eight.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, -e.top / (e.height - vh)));
@@ -50,6 +53,7 @@
   addEventListener("resize", () => { fit(); ask(); });
   new ResizeObserver(ask).observe(document.body);
   frames.forEach((f) => f.addEventListener("load", ask));
+  if (eight) return draw();
   // Once, on arrival: the arrow comes out of the M.
   const t0 = performance.now();
   (function out(t) {

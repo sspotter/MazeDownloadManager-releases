@@ -178,6 +178,29 @@ code{font:400 .92em/1.5 "Cascadia Mono",Consolas,monospace;background:#e3eaf6;bo
 pre{margin:1.2rem 0 0;background:var(--navy);color:#fff;border-radius:.6rem;padding:1.1rem 1.3rem;overflow-x:auto}
 pre code{background:none;padding:0;color:inherit;white-space:pre-wrap}
 
+/* features page */
+.more{display:table;margin:1.1rem 0 1.3rem;font-size:1.125rem}
+.lead{font-size:1.25rem;line-height:1.45}
+.small .hero .lead{margin-top:2rem}
+.jump{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;margin-top:1.6rem}
+.jump a{display:block;padding:.4rem 0;font-weight:700}
+.feat{background:#fff;padding-block:7rem}
+.feat.paper{background:var(--paper)}.feat.dark{background:var(--navy)}
+.feat .lead{margin-top:1.2rem}
+.row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2rem 4.5rem;align-items:center;margin-top:5rem}
+.row:nth-of-type(even):not(.big)>div{order:1}
+.row:nth-of-type(even):not(.big){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.row.big{grid-template-columns:minmax(0,1fr)}
+.row.big img{width:100%}
+.row>div img{max-height:44rem;width:auto;margin-inline:auto}
+.row.big>div img{max-height:none}
+.row p{margin-top:.8rem}
+.tall .row{margin-top:3rem}
+.also{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:2rem 3.5rem;margin-top:5.5rem;padding-top:2.6rem;border-top:2px solid #c4d1e8}
+.also dt{font-weight:700;font-size:1.2rem}
+.also dd{margin-top:.35rem}
+.tag{font-weight:700;color:var(--navy)}
+
 /* 404 */
 .lost{min-height:100svh}
 .lost-h{font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.1;letter-spacing:-.02em}
@@ -185,7 +208,8 @@ pre code{background:none;padding:0;color:inherit;white-space:pre-wrap}
 @media (max-width:62rem){
   .dl .hero figure{display:none}
   .hero figure{position:relative;left:auto;right:auto;top:auto;margin:3rem var(--g) 0 var(--col)}
-  .browser .txt,.season .in,.phone .in,.none .cols,.none .lang,.steps{grid-template-columns:minmax(0,1fr)}
+  .browser .txt,.season .in,.phone .in,.none .cols,.none .lang,.steps,.row,.row:nth-of-type(even):not(.big){grid-template-columns:minmax(0,1fr)}
+  .row:nth-of-type(even):not(.big)>div{order:0}.row{margin-top:4rem}
   .browser{padding-top:6rem}
   .season .pick{grid-column:1;grid-row:auto;margin-top:2.5rem}
   .season .run{margin-right:0}
@@ -198,7 +222,9 @@ pre code{background:none;padding:0;color:inherit;white-space:pre-wrap}
 @media (max-width:40rem){
   :root{--g:1rem}
   body{font-size:1.0625rem}
-  .nav{gap:1.3rem;padding-top:1.1rem}
+  .nav{gap:1rem;padding-top:1.1rem}
+  .row .wide{width:calc(100vw - 2*var(--g))}
+  .feat{padding-block:5rem}
   /* pictures use the whole width: the arrow passes behind them */
   .hero figure,.wide{margin-left:calc(var(--g) - var(--col))!important}
   .hero figure{margin-left:var(--g)!important}

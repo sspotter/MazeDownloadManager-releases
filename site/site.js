@@ -1,4 +1,4 @@
-// On the home page only the M shows at first: scrolling draws the arrow out of it, down to the
+// On the long pages only the M shows at first: scrolling draws the arrow out of it, down to the
 // download button. The short pages' arrow draws itself once, to the button beside it. The progress
 // window's nine real screenshots step with the scroll. With reduced motion, or without scripts, the
 // arrow is there whole and one screenshot shows.
@@ -7,6 +7,7 @@
   if (!spine || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const fill = spine.querySelector(".fill"), tip = spine.querySelector(".tip");
   const eight = document.querySelector(".eight");
+  const scrolls = "scroll" in spine.dataset; // the long pages: drawn by scrolling
   const frames = eight ? [...eight.querySelectorAll(".frames img")] : [];
   const pct = eight && eight.querySelector(".pct");
   const at = [2, 14, 27, 40, 52, 65, 78, 84, 100]; // what each screenshot's window said
@@ -29,7 +30,7 @@
     const max = document.documentElement.scrollHeight - vh;
     const left = max - scrollY;
     const rest = vh * 0.8;
-    if (eight) drop = Math.min(1, scrollY / (vh * 0.5));
+    if (scrolls) drop = Math.min(1, scrollY / (vh * 0.5));
     const y = Math.min(box.height, Math.max(0, rest - box.top) * drop);
     const end = left < vh * 0.5 ? box.height - (box.height - y) * (left / (vh * 0.5)) : y;
     const h = Math.min(box.height, end);
@@ -53,7 +54,7 @@
   addEventListener("resize", () => { fit(); ask(); });
   new ResizeObserver(ask).observe(document.body);
   frames.forEach((f) => f.addEventListener("load", ask));
-  if (eight) return draw();
+  if (scrolls) return draw();
   // Once, on arrival: the arrow comes out of the M.
   const t0 = performance.now();
   (function out(t) {

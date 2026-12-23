@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Features: MazeDownloadManager</title>
+<meta name="description" content="What MazeDownloadManager does, in pictures: browser downloads, whole seasons, video playlists, torrents, queues, phone control, themes, and what is coming next.">
+<link rel="canonical" href="https://sspotter.github.io/MazeDownloadManager-releases/features.html">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="img/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MazeDownloadManager">
+<meta property="og:title" content="Features: MazeDownloadManager">
+<meta property="og:description" content="What MazeDownloadManager does, in pictures: browser downloads, whole seasons, video playlists, torrents, queues, phone control, themes, and what is coming next.">
+<meta property="og:url" content="https://sspotter.github.io/MazeDownloadManager-releases/features.html">
+<meta property="og:image" content="https://sspotter.github.io/MazeDownloadManager-releases/img/social.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The MazeDownloadManager wordmark beside its main window">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/rubik-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("js")</script>
+<script src="site.js" defer></script>
+</head>
+<body class="small">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a class="home" href="./">Home</a>
+  <a href="https://github.com/sspotter/MazeDownloadManager-releases/tree/main/docs">Guide</a>
+  <a href="https://github.com/sspotter/MazeDownloadManager-releases">GitHub</a>
+  <a href="download.html">Download</a>
+</nav>
+<div class="page">
+<div class="spine" data-scroll aria-hidden="true"><i class="fill"></i><svg class="tip" viewBox="112 192 96 76"><path d="M130 222l30 31 31-31"/></svg></div>
+<main id="main">
+
+<header class="hero dark">
+  <h1 class="lock"><span class="vh">MazeDownloadManager features</span><svg viewBox="65 72 190 149" aria-hidden="true"><path d="M80 206V87l80 75 80-75v119"/></svg><b aria-hidden="true">aze</b><b aria-hidden="true">Download</b><b aria-hidden="true">Manager</b></h1>
+  <div class="in"><p class="lead">What it can do, in pictures.</p>
+  <nav aria-label="Features on this page"><ul class="jump"><li><a href="#browser">Browser</a></li><li><a href="#video">Video</a></li><li><a href="#speed">Speed</a></li><li><a href="#torrents">Torrents</a></li><li><a href="#schedule">Schedule</a></li><li><a href="#phone">Phone</a></li><li><a href="#looks">Looks</a></li><li><a href="#next">Coming next</a></li></ul></nav></div>
+</header>
+
+<section class="feat " id="browser" aria-labelledby="h-browser">
+  <div class="in">
+    <h2 id="h-browser">From your browser</h2>
+    <p class="lead">Add the extension once. After that, a download you click opens in MDM.</p>
+    <figure class="row big">
+      <div class="wide"><img class="win" src="img/browser-960.webp" width="960" height="518" loading="lazy" alt="A web page playing an episode. Above the video sits MDM's bar: Download video, 720p, and Episodes, 12"></div>
+      <figcaption><h3>A Download button over videos</h3><p class="soft">It sits on the video and names the best quality. Its menu has the other qualities and sound only.</p></figcaption>
+    </figure>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/episodes.webp" width="870" height="910" loading="lazy" alt="Download episodes: twelve episodes with six ticked, and the server, quality, folder and file names to use"></div>
+      <figcaption><h3>A whole season at once</h3><p class="soft">On a page that plays one episode of a show, <b>Episodes</b> lists the others. Tick the ones you want, or type a range such as 3‑8, 12.</p><p class="soft">Pick the server and quality once for all of them. If that server lacks an episode, MDM tries the page’s other servers.</p></figcaption>
+    </figure>
+    <dl class="also">
+      <div><dt>Files behind a login</dt><dd class="soft">The extension passes on your sign-in, so files only you can open still download.</dd></div>
+      <div><dt>Every link on a page</dt><dd class="soft">Send them all to Link grabber, or only the ones you select.</dd></div>
+      <div><dt>Every picture on a page</dt><dd class="soft">Find the page’s pictures, filter them by size and type, and send them over.</dd></div>
+      <div><dt>Copied links</dt><dd class="soft">Copy a link to a file and MDM offers to download it.</dd></div>
+      <div><dt>You stay in charge</dt><dd class="soft">Hold Alt while you click and the browser keeps that download. You can also pause MDM on one site.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="feat paper" id="video" aria-labelledby="h-video">
+  <div class="in">
+    <h2 id="h-video">Video and sound</h2>
+    <p class="lead">Paste the address of a video page, from YouTube, Vimeo and well over a thousand other sites. MDM uses yt-dlp, a free helper it installs for you.</p>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/video-part.webp" width="875" height="918" loading="lazy" alt="Download video from a page: qualities from 2160p to sound only with their sizes, and Only a part ticked, from 1:30 to 4:10"></div>
+      <figcaption><h3>Your quality, and only the part you need</h3><p class="soft">See each quality with its size before you choose. Want one scene or one song? Tick <b>Only a part</b> and type where it starts and ends.</p></figcaption>
+    </figure>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/playlist.webp" width="905" height="991" loading="lazy" alt="A playlist with six videos, five ticked, and one quality and file name pattern for all of them"></div>
+      <figcaption><h3>Playlists and channels</h3><p class="soft">Tick the videos you want and choose one quality for all of them. You can take only the sound.</p></figcaption>
+    </figure>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/gallery.webp" width="998" height="490" loading="lazy" alt="Download a gallery: a Wikimedia Commons category, the folder it goes to and how many files at most"></div>
+      <figcaption><h3>Picture galleries</h3><p class="soft">Paste a Flickr album or a Wikimedia Commons category, and its pictures land in a folder of their own.</p></figcaption>
+    </figure>
+    <dl class="also">
+      <div><dt>Subtitles</dt><dd class="soft">Save them beside the video, put them inside it, or take only the subtitles.</dd></div>
+      <div><dt>Chapters</dt><dd class="soft">Keep them in the file, or split the video at each one.</dd></div>
+      <div><dt>Sound with a cover</dt><dd class="soft">The video’s thumbnail becomes the cover of the sound file.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="feat " id="speed" aria-labelledby="h-speed">
+  <div class="in">
+    <h2 id="h-speed">Fast, and safe to stop</h2>
+    <figure class="row big">
+      <div class="wide"><img class="win" src="img/progress-4.webp" width="1094" height="468" loading="lazy" alt="The connection view of a download: eight gold segments of one file filling at the same time"></div>
+      <figcaption><h3>Eight connections for one file</h3><p class="soft">MDM cuts a file into parts and fetches them together. When one part is done, its connection helps with the largest part left.</p><p class="soft">Pause it, lose the connection or restart the PC: it goes on from what it has, as long as the server allows it.</p></figcaption>
+    </figure>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/zip.webp" width="957" height="824" loading="lazy" alt="Zip preview: seven files inside a ZIP on its server, three of them ticked"></div>
+      <figcaption><h3>Two files out of a huge ZIP</h3><p class="soft">Look inside a ZIP before you download it and take only the files you tick. It works when the server can send parts of a file.</p></figcaption>
+    </figure>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/connection.webp" width="751" height="940" loading="lazy" alt="Connection options: the number of connections, exceptions by server, retries, download limits, DNS and site rules"></div>
+      <figcaption><h3>Settings for every connection</h3><p class="soft">Set 1 to 32 connections, or up to 128 if a server allows it. Give one site its own number, proxy or headers. Retry failed downloads, or cap how much MDM downloads in a few hours.</p></figcaption>
+    </figure>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/speed.webp" width="904" height="456" loading="lazy" alt="Speed Limiter settings: a limit for one file and one for all downloads together, only while the computer is in use"></div>
+      <figcaption><h3>Room for everything else</h3><p class="soft">Limit one download or all of them together. The limit can apply only while you’re using the PC.</p></figcaption>
+    </figure>
+    <dl class="also">
+      <div><dt>Mirrors</dt><dd class="soft">Give a file’s other addresses and MDM takes parts from all of them, after checking they hold the same file.</dd></div>
+      <div><dt>Checksums</dt><dd class="soft">Compare a finished file with the checksum its site gives.</dd></div>
+      <div><dt>Numbered files</dt><dd class="soft">photo001 to photo150: write the address once, with a star where the number goes.</dd></div>
+      <div><dt>Your VPN only</dt><dd class="soft">Choose a network adapter. If it goes down, downloads stop instead of going around it.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="feat paper" id="torrents" aria-labelledby="h-torrents">
+  <div class="in">
+    <h2 id="h-torrents">Torrents and long lists</h2>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/torrent.webp" width="898" height="716" loading="lazy" alt="Add torrent: a torrent's files as a folder tree with tick boxes, sizes and priorities"></div>
+      <figcaption><h3>Torrents, in the same list</h3><p class="soft">Open a .torrent file or a magnet link and untick what you don’t want. Choose which files come first, and when to stop sharing.</p></figcaption>
+    </figure>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/grab.webp" width="960" height="818" loading="lazy" alt="Link grabber: links from a page in two packages, each marked online or offline, with Extract when done ticked"></div>
+      <figcaption><h3>Link grabber</h3><p class="soft">Paste text full of links. MDM sorts them into packages, checks which still work, and shows their sizes before you start.</p><p class="soft">It can extract the archives when they’re in, split ones too. 7z and RAR need 7-Zip on your PC.</p></figcaption>
+    </figure>
+    <dl class="also">
+      <div><dt>RSS feeds</dt><dd class="soft">Follow a feed, and let a rule add the new torrents you want: these words, not those, from this episode on.</dd></div>
+      <div><dt>Watch before it’s done</dt><dd class="soft">Download a torrent’s video in order.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="feat " id="schedule" aria-labelledby="h-schedule">
+  <div class="in">
+    <h2 id="h-schedule">While you sleep</h2>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/sched.webp" width="977" height="805" loading="lazy" alt="Scheduler: a queue's start and stop times, the days it runs and what happens when it is done"></div>
+      <figcaption><h3>Queues and the Scheduler</h3><p class="soft">Line downloads up, start the queue at night and stop it in the morning. MDM can wake a sleeping PC for it, and turn it off when everything is done.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="feat dark tall" id="phone" aria-labelledby="h-phone">
+  <div class="in">
+    <h2 id="h-phone">From your phone</h2>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/phone.webp" width="780" height="1688" loading="lazy" alt="The phone page: a box to add an address or magnet link, the two queues, and the PC's downloads with one at 72%"></div>
+      <figcaption><h3>Run the PC from the sofa</h3><p class="soft">Scan a code once. Then your phone can add links, pause downloads and start queues on the PC, with nothing to install on the phone.</p><p class="soft">It works on your own network, only for devices you’ve paired, and it’s off until you turn it on.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="feat " id="looks" aria-labelledby="h-looks">
+  <div class="in">
+    <h2 id="h-looks">Yours to arrange</h2>
+    <figure class="row big">
+      <div class="wide"><img class="win" src="img/app-oxblood-960.webp" width="960" height="501" loading="lazy" alt="The main window in Oxblood with the dashboard: a speed graph, two running downloads and the list"></div>
+      <figcaption><h3>Eleven themes and a dashboard</h3><p class="soft">Every theme has a light and a dark side. The dashboard puts the speed graph and running downloads on top. <a href="./#h-themes">Try six themes on the home page</a>.</p></figcaption>
+    </figure>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/mini.webp" width="758" height="510" loading="lazy" alt="Mini mode: a small window with two running downloads, each with a progress bar, Pause and Cancel"></div>
+      <figcaption><h3>Mini mode</h3><p class="soft">A small window with what’s running, Pause and Cancel.</p></figcaption>
+    </figure>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/stats.webp" width="1118" height="910" loading="lazy" alt="Statistics for the last 30 days: data downloaded, files finished, time spent and average speed, with a bar for each day"></div>
+      <figcaption><h3>Statistics</h3><p class="soft">How much you downloaded, from where, and how often it went well. The numbers stay on your PC.</p></figcaption>
+    </figure>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/app-arabic.webp" width="1600" height="834" loading="lazy" alt="The main window in Arabic, laid out from right to left"></div>
+      <figcaption><h3>87 languages</h3><p class="soft">In Arabic, Hebrew, Persian, Urdu and Uyghur the whole window is mirrored.</p></figcaption>
+    </figure>
+    <dl class="also">
+      <div><dt>A folder for each kind</dt><dd class="soft">Music, video, documents: every category has its own folder, and you can add more.</dd></div>
+      <div><dt>Find and filter</dt><dd class="soft">Search the list, or filter any column.</dd></div>
+      <div><dt>Drag files out</dt><dd class="soft">Drag a finished file from the list into another program.</dd></div>
+      <div><dt>Runs from a USB stick</dt><dd class="soft">The portable copy keeps everything in its own folder.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="feat paper" id="next" aria-labelledby="h-next">
+  <div class="in">
+    <h2 id="h-next">Coming next</h2>
+    <p class="lead"><b>These aren’t in 1.6.5.</b> The pictures are designs, so the finished versions may look different.</p>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/next-volume.webp" width="800" height="668" loading="lazy" alt="Design of the extension’s popup with a volume slider for the site at 250%"></div>
+      <figcaption><h3>Volume booster</h3><p class="soft">Make a quiet video louder, up to 600%, from the extension’s popup. MDM remembers the level for each site.</p><p class="soft"><span class="tag">Built, coming in the next version</span></p></figcaption>
+    </figure>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/next-click.webp" width="1251" height="1074" loading="lazy" alt="Design of a right-click menu on a picture: Download image as JPG, PNG, WebP, AVIF, GIF, BMP or ICO"></div>
+      <figcaption><h3>Right-click, download as</h3><p class="soft">Save a picture as the type you need, or keep a web page as one file you can open offline.</p><p class="soft"><span class="tag">Planned</span></p></figcaption>
+    </figure>
+    <figure class="row">
+      <div class="wide"><img class="win" src="img/next-terminal.webp" width="1013" height="414" loading="lazy" alt="Design of a terminal: mdm status lists two downloads, and mdm with a link adds one and shows its progress"></div>
+      <figcaption><h3>A short command, and AI assistants</h3><p class="soft">Type <code>mdm</code> and a link, and follow the download from the terminal. MDM already has a <a href="https://github.com/sspotter/MazeDownloadManager-releases/blob/main/docs/command-line.md">longer command</a> and a <a href="https://github.com/sspotter/MazeDownloadManager-releases/blob/main/docs/ai-assistants.md">connection for AI assistants</a>. This makes both easier to use.</p><p class="soft"><span class="tag">Planned</span></p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="end dark" aria-labelledby="h-end">
+  <div class="in"><h2 id="h-end">All of it is free.</h2>
+  <p class="soft">The guide explains each feature step by step.</p></div>
+</section>
+</main>
+</div>
+<div class="land dark"><a class="btn" href="download.html">Download for Windows</a></div>
+<footer class="foot dark">
+  <div>
+    <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/sspotter/MazeDownloadManager-releases/blob/main/LICENSE">GPL, version 3 or later</a>, and every release comes with its full source code.</p>
+    <p>Except under “Coming next”, the pictures are real screenshots of version 1.6.5. The files, the show and the web page in them are made up.</p>
+  </div>
+  <ul>
+    <li><a href="download.html">Download</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="https://github.com/sspotter/MazeDownloadManager-releases/tree/main/docs">User guide</a></li>
+    <li><a href="https://github.com/sspotter/MazeDownloadManager-releases/blob/main/CHANGELOG.md">What's new</a></li>
+    <li><a href="https://github.com/sspotter/MazeDownloadManager-releases/blob/main/ATTRIBUTION.md">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

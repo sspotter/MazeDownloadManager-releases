@@ -4,6 +4,10 @@
 
 A fast, free download manager for Windows, with a browser extension.
 
+**[See what it does](https://sspotter.github.io/MazeDownloadManager-releases/)** ·
+**[Download](https://sspotter.github.io/MazeDownloadManager-releases/download.html)** ·
+[Guide](docs/README.md)
+
 This repository holds the releases: the installer, the portable version, the browser extension and
 each version's full source code.
 

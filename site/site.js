@@ -1,0 +1,61 @@
+// The arrow follows the scroll down to the download button, and the progress window's nine real
+// screenshots step with it. Without this script the arrow is drawn whole and one screenshot shows.
+(() => {
+  const spine = document.querySelector(".spine");
+  if (!spine || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("js");
+  const fill = spine.querySelector(".fill"), tip = spine.querySelector(".tip");
+  const eight = document.querySelector(".eight");
+  const frames = eight ? [...eight.querySelectorAll(".frames img")] : [];
+  const pct = eight && eight.querySelector(".pct");
+  const at = [2, 14, 27, 40, 52, 65, 78, 84, 100]; // what each screenshot's window said
+  // The section is pinned only while all of it fits on the screen; else it scrolls by as a still.
+  const stick = eight && eight.querySelector(".stick");
+  const fit = () => {
+    if (!eight) return;
+    const root = document.documentElement.classList;
+    root.add("scrub");
+    root.toggle("scrub", stick.offsetHeight <= innerHeight + 1);
+  };
+  fit();
+  let queued = false, shown = -1, drop = 0;
+
+  function draw() {
+    queued = false;
+    const box = spine.getBoundingClientRect(), vh = innerHeight;
+    // The tip rests in the lower part of the screen; the last stretch brings it to the button.
+    const max = document.documentElement.scrollHeight - vh;
+    const left = max - scrollY;
+    const rest = vh * 0.8;
+    const y = Math.min(box.height, Math.max(0, rest - box.top) * drop);
+    const end = left < vh * 0.5 ? box.height - (box.height - y) * (left / (vh * 0.5)) : y;
+    const h = Math.min(box.height, end);
+    fill.style.transform = `scaleY(${h / box.height})`;
+    tip.style.transform = `translateY(${h}px)`;
+    if (frames.length && document.documentElement.classList.contains("scrub")) {
+      const e = eight.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -e.top / (e.height - vh)));
+      const i = Math.min(frames.length - 1, Math.floor(p * 1.08 * frames.length));
+      // Every frame is decoded once near, so none flashes in empty.
+      if (e.top < vh * 2) for (const f of frames) if (f.dataset.src) { f.src = f.dataset.src; delete f.dataset.src; }
+      if (i !== shown && (frames[i].complete && frames[i].naturalWidth)) {
+        frames.forEach((f, k) => f.classList.toggle("on", k === i));
+        pct.textContent = at[i] + "%";
+        shown = i;
+      }
+    }
+  }
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  addEventListener("scroll", ask, { passive: true });
+  addEventListener("resize", () => { fit(); ask(); });
+  new ResizeObserver(ask).observe(document.body);
+  frames.forEach((f) => f.addEventListener("load", ask));
+  // Once, on arrival: the arrow comes out of the M.
+  const t0 = performance.now();
+  (function out(t) {
+    const k = Math.min(1, Math.max(0, (t - t0 - 200) / 1000));
+    drop = 1 - Math.pow(1 - k, 4);
+    draw();
+    if (k < 1) requestAnimationFrame(out);
+  })(t0);
+})();

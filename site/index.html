@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MazeDownloadManager: a free download manager for Windows</title>
+<meta name="description" content="A free, open-source download manager for Windows. It takes downloads from your browser, splits files over several connections and resumes them, and downloads videos, whole seasons and torrents.">
+<link rel="canonical" href="https://sspotter.github.io/MazeDownloadManager-releases/">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="img/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MazeDownloadManager">
+<meta property="og:title" content="MazeDownloadManager: a free download manager for Windows">
+<meta property="og:description" content="Takes downloads from your browser, splits files over several connections, resumes them. Videos, whole seasons, torrents. No ads, no account.">
+<meta property="og:url" content="https://sspotter.github.io/MazeDownloadManager-releases/">
+<meta property="og:image" content="https://sspotter.github.io/MazeDownloadManager-releases/img/social.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The MazeDownloadManager wordmark beside its main window">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/rubik-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav dark" aria-label="Site">
+  <a href="https://github.com/sspotter/MazeDownloadManager-releases/tree/main/docs">Guide</a>
+  <a href="https://github.com/sspotter/MazeDownloadManager-releases">GitHub</a>
+  <a href="download.html">Download</a>
+</nav>
+<div class="page">
+<div class="spine" aria-hidden="true"><i class="track"></i><i class="fill"></i><svg class="tip" viewBox="112 192 96 76"><path d="M130 222l30 31 31-31"/></svg></div>
+<main id="main">
+
+<header class="hero dark">
+  <h1 class="lock"><span class="vh">MazeDownloadManager</span><svg viewBox="65 72 190 149" aria-hidden="true"><path d="M80 206V87l80 75 80-75v119"/></svg><b aria-hidden="true">aze</b><b aria-hidden="true">Download</b><b aria-hidden="true">Manager</b></h1>
+  <div class="in"><div class="say">
+    <p>MDM, for short, is a free download manager for Windows. It takes downloads from your browser, brings each file in over several connections, and picks up where it stopped.</p>
+    <a class="btn" href="download.html">Download for Windows</a>
+    <small>Windows 10 and 11, 64-bit. Open source.</small>
+  </div></div>
+  <figure>
+    <img class="win" src="img/app-oxblood.webp" srcset="img/app-oxblood-960.webp 960w, img/app-oxblood.webp 1862w" sizes="(max-width:62rem) 90vw, 52vw" width="1862" height="971" fetchpriority="high" alt="MazeDownloadManager's main window: a speed graph at 26.755 MB/sec, two downloads running at 49% and 27%, and a list of finished files under it">
+    <figcaption>Version 1.6.5 in the Oxblood theme, with the dashboard on.</figcaption>
+  </figure>
+</header>
+
+<section class="eight" aria-labelledby="h-eight">
+  <div class="stick in">
+    <div class="head"><h2 id="h-eight">One file, eight connections</h2><span class="pct" aria-hidden="true">2%</span></div>
+    <p>MDM cuts a file into parts and fetches them side by side. Eight is the default; you can set 1 to 32. If you stop, the connection drops or Windows crashes, it resumes from what it already has, as long as the server allows it.</p>
+    <div class="frames wide win" role="img" aria-label="The progress window's connection view: eight gold segments of one file filling at the same time, and a table with a row for each connection">
+      <img data-src="img/progress-0.webp" width="1094" height="468" alt="">
+      <img data-src="img/progress-1.webp" width="1094" height="468" alt="">
+      <img data-src="img/progress-2.webp" width="1094" height="468" alt="">
+      <img data-src="img/progress-3.webp" width="1094" height="468" alt="">
+      <img class="on" src="img/progress-4.webp" loading="lazy" width="1094" height="468" alt="">
+      <img data-src="img/progress-5.webp" width="1094" height="468" alt="">
+      <img data-src="img/progress-6.webp" width="1094" height="468" alt="">
+      <img data-src="img/progress-7.webp" width="1094" height="468" alt="">
+      <img data-src="img/progress-8.webp" width="1094" height="468" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="browser" aria-labelledby="h-browser">
+  <div class="in">
+    <div class="txt">
+      <h2 id="h-browser">Click a download in your browser and MDM takes it</h2>
+      <p class="soft">The extension passes on your sign-in and the page the file came from, so files behind a login still work. Over a video it puts a Download button that names the best quality. It works in Chrome, Edge, Brave, Opera and Vivaldi, and in Firefox until you close it. It isn't in the browser stores yet: <a href="download.html#h-ext">you add it by hand</a>, once.</p>
+    </div>
+    <figure class="shot wide"><img class="win" src="img/browser.webp" srcset="img/browser-960.webp 960w, img/browser.webp 1920w" sizes="(max-width:40rem) 150vw, 90vw" width="1920" height="1035" loading="lazy" alt="A web page playing an episode of a made-up show. Above the video sits MDM's bar: Download video, 720p, and Episodes, 12"></figure>
+  </div>
+</section>
+
+<section class="season" aria-labelledby="h-season">
+  <div class="in">
+    <div class="txt">
+      <h2 id="h-season">Take the whole season</h2>
+      <p>When a page plays one episode of a show, the button has <b>Episodes</b> beside it. Tick them one by one, by range (3-8, 12) or all at once. Pick the server, the quality, and subtitled or dubbed where the site has both.</p>
+      <p>Your browser then finds each video just before it downloads, so keep it open. An episode the server doesn't have is taken from the page's other servers, or skipped.</p>
+    </div>
+    <figure class="pick wide"><img class="win" src="img/episodes.webp" width="870" height="910" loading="lazy" alt="Download episodes: twelve episodes of Harbour Lights with six ticked, and the server, quality, folder and file names to use"></figure>
+    <figure class="run wide"><img src="img/episodes-run.webp" width="870" height="910" loading="lazy" alt="The same window running: two episodes added, one of them from another server, one not on any server, two being found"></figure>
+  </div>
+</section>
+
+<section class="tools" aria-labelledby="h-tools">
+  <div class="in">
+    <h2 id="h-tools">For the bigger jobs</h2>
+    <div class="grid">
+      <figure><img class="win wide" src="img/torrent.webp" width="898" height="716" loading="lazy" alt="Add torrent: a torrent's files as a folder tree with tick boxes, sizes and priorities">
+        <figcaption><h3>Torrents</h3><p class="soft">Open a .torrent file or a magnet link and untick what you don't want. Torrents sit in the same list as your other downloads, and queue with them.</p></figcaption></figure>
+      <figure class="low"><img class="win wide" src="img/grab.webp" width="960" height="818" loading="lazy" alt="Link grabber: links from a page in two packages, each marked online or offline, with Extract when done ticked">
+        <figcaption><h3>Link grabber and archives</h3><p class="soft">Send every link on a page, or only the ones you select. They arrive sorted into packages and checked, and the archives can be extracted when they're in. 7z and RAR need 7-Zip on your PC.</p></figcaption></figure>
+      <figure><img class="win wide" src="img/sched.webp" width="977" height="805" loading="lazy" alt="Scheduler: a queue's start and stop times, the days it runs and what happens when it is done">
+        <figcaption><h3>Queues and the Scheduler</h3><p class="soft">Line downloads up, start the queue at night, stop it in the morning, and turn the PC off when it's done. MDM can wake a sleeping PC for it.</p></figcaption></figure>
+      <div class="low"><figure><img class="win wide" src="img/speed.webp" width="904" height="456" loading="lazy" alt="Speed Limiter settings: a limit for one file and one for all downloads together, only while the computer is in use">
+        <figcaption><h3>Speed limiter</h3><p class="soft">Hold back one file, or everything together. It can apply only while you're using the computer.</p></figcaption></figure>
+        <div class="words" style="margin-top:4rem"><h3>Image galleries</h3><p class="soft">Paste the address of a Flickr album or a Wikimedia Commons category and the pictures land in a folder of their own. MDM installs a free helper, gallery-dl, the first time.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="phone dark" aria-labelledby="h-phone">
+  <div class="in">
+    <div class="txt">
+      <h2 id="h-phone">Run it from your phone</h2>
+      <p>Scan a code once, and your phone can add links, pause downloads and start queues on the PC.</p>
+      <p class="soft">There's nothing to install on the phone. MDM serves the page itself, on your own network, to the devices you've paired. It's off until you turn it on.</p>
+    </div>
+    <figure><img src="img/phone.webp" width="780" height="1688" loading="lazy" alt="The phone page: a box to add an address or magnet link, the two queues, and the PC's downloads with one at 72%"></figure>
+  </div>
+</section>
+
+<section class="themes" aria-labelledby="h-themes">
+  <div class="in">
+    <h2 id="h-themes">Pick a look</h2>
+    <p>Eleven themes come with it, each light and dark. Classic is what you start with. Here are six of them.</p>
+    <fieldset class="pick"><legend class="vh">Theme shown in the picture</legend>
+      <label><input type="radio" name="theme" id="t-oxblood" checked>Oxblood</label>
+      <label><input type="radio" name="theme" id="t-classic">Classic</label>
+      <label><input type="radio" name="theme" id="t-luna">Luna</label>
+      <label><input type="radio" name="theme" id="t-aqua">Aqua</label>
+      <label><input type="radio" name="theme" id="t-emerald">Emerald</label>
+      <label><input type="radio" name="theme" id="t-metro">Metro</label>
+    </fieldset>
+    <figure class="wide">
+      <img class="win" src="img/app-oxblood.webp" width="1862" height="971" loading="lazy" alt="The main window in Oxblood: dark red with cream text and gold accents">
+      <img class="win i-classic" src="img/app-classic.webp" width="1600" height="834" loading="lazy" alt="The main window in Classic: light grey with coloured line icons">
+      <img class="win i-luna" src="img/app-luna.webp" width="1600" height="834" loading="lazy" alt="The main window in Luna: a bright blue title bar, beige panels and glossy icons">
+      <img class="win i-aqua" src="img/app-aqua.webp" width="1600" height="834" loading="lazy" alt="The main window in Aqua: brushed grey with round window buttons on the right">
+      <img class="win i-emerald" src="img/app-emerald.webp" width="1600" height="834" loading="lazy" alt="The main window in Emerald: white with green accents">
+      <img class="win i-metro" src="img/app-metro.webp" width="1600" height="834" loading="lazy" alt="The main window in Metro: a flat blue title bar and black line icons">
+    </figure>
+    <p>The strip with the speed graph is the dashboard. Turn it on in View, Show dashboard.</p>
+  </div>
+</section>
+
+<section class="none" aria-labelledby="h-none">
+  <div class="in">
+    <h2 id="h-none">No ads.<br>No account.<br>No telemetry.</h2>
+    <div class="cols">
+      <p>MDM collects nothing about you. Your list and settings stay on your computer. It asks GitHub whether there's a new version, and you can turn that check off. The <a href="https://github.com/sspotter/MazeDownloadManager-releases/blob/main/docs/privacy.md">privacy page</a> lists everything it connects to, and why.</p>
+      <p>Updates are signed. MDM installs one only if it carries MDM's own key and the file matches; anything else is refused.</p>
+    </div>
+    <div class="lang">
+      <div><h3>87 languages</h3><p class="soft">In Arabic, Hebrew, Persian, Urdu and Uyghur the whole window is mirrored, as here.</p></div>
+      <figure class="wide"><img class="win" src="img/app-arabic.webp" width="1600" height="834" loading="lazy" alt="The main window in Arabic, laid out from right to left"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="end dark" aria-labelledby="h-end">
+  <div class="in"><h2 id="h-end">It's free. Take it.</h2>
+  <p class="soft">Run the installer, then add the extension to your browser. There's also a portable copy for a USB stick, without the browser part.</p></div>
+</section>
+</main>
+</div>
+<div class="land dark"><a class="btn" href="download.html">Download for Windows</a></div>
+<footer class="foot dark">
+  <div>
+    <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/sspotter/MazeDownloadManager-releases/blob/main/LICENSE">GPL, version 3 or later</a>, and every release comes with its full source code.</p>
+    <p>The pictures are real screenshots of version 1.6.5. The files, the show and the web page in them are made up.</p>
+  </div>
+  <ul>
+    <li><a href="download.html">Download</a></li>
+    <li><a href="https://github.com/sspotter/MazeDownloadManager-releases/tree/main/docs">User guide</a></li>
+    <li><a href="https://github.com/sspotter/MazeDownloadManager-releases/blob/main/CHANGELOG.md">What's new</a></li>
+    <li><a href="https://github.com/sspotter/MazeDownloadManager-releases/blob/main/ATTRIBUTION.md">Credits</a></li>
+  </ul>
+</footer>
+</body>
+</html>

@@ -8,7 +8,7 @@ Set up the extension once, and every download link you click in Firefox, Chrome,
 
 On Windows, MDM must be installed with the setup, with **Set up browser integration (Chrome, Edge, Brave, Firefox)** ticked. It is ticked by default. If you're not sure, run the setup again. A portable copy can't do this. On Linux and macOS, start MDM once: it sets browser integration up itself.
 
-MDM's **Add MazeDownloadManager to your browser** window, which opens at each start until a browser's extension has reached MDM, does the steps below for you: **Add the extension** opens the store's page in that browser.
+MDM's **Add MazeDownloadManager to your browser** window, which opens at each start until a browser's extension has reached MDM, leads you through the steps below: **Add the extension** beside a browser opens them, with buttons that open the browser and copy what you paste.
 
 Once it is set up, a download link goes like this:
 
@@ -21,33 +21,30 @@ Once it is set up, a download link goes like this:
 3. ![Download complete, with Open, Open with..., Open folder and Close](images/help/catch-complete.webp)
    *Download complete: Open the file, or Open folder.*
 
+## In Chrome, Edge, Brave, Opera, Vivaldi or Helium
+
+The extension comes with MDM. It isn't in the browsers' stores yet, and browsers don't let a program add one by itself, so you add it once per browser:
+
+1. In MDM's **Add MazeDownloadManager to your browser** window, click **Add the extension** beside your browser, then **Open browser**. That also copies the address of the extensions page.
+2. Click the browser's address bar, paste (**Ctrl+V**) and press **Enter**. Or type `chrome://extensions` yourself.
+3. Turn on **Developer mode** on that page.
+4. Click **Copy folder** in MDM, then **Load unpacked** in the browser.
+5. Paste (**Ctrl+V**) into the folder box and choose that folder. It is `extension\chromium` inside MDM's folder: `%LOCALAPPDATA%\Programs\MazeDownloadManager\extension\chromium` if you installed MDM for yourself.
+6. **MazeDownloadManager** appears. Make sure it is turned on.
+7. Go to a web page and click a download link, for example a ZIP or an EXE: MDM opens **Download File Info**. Click **Start Download**.
+
+You don't need to start MDM first: if it isn't running, it starts by itself. An update of MDM brings the extension's too: restart the browser after one.
+
+Do you have **Mister Download Manager** from the Chrome Web Store? That is the original program's extension. Remove it, so that the browser doesn't run two.
+
 ## In Firefox
 
-1. Open the add-on's page on addons.mozilla.org, [MazeDownloadManager](https://addons.mozilla.org/firefox/addon/mister-download-manager/), and click **Add to Firefox**. Zen and LibreWolf use the same page.
-2. Firefox asks to confirm: click **Add**. Firefox keeps the add-on up to date.
-3. Go to a web page and click a download link, for example a ZIP or an EXE: MDM opens **Download File Info**. Click **Start Download**.
+Firefox, Zen, LibreWolf and Waterfox keep an extension from outside their store only until they close: add it again after restarting the browser.
 
-## In Chrome, Edge, Brave, Opera or Vivaldi
-
-1. Open the extension's page in the Chrome Web Store, [MazeDownloadManager](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp), and click **Add to Chrome**. In Edge the button is **Get**, and Edge first asks to **Allow extensions from other stores**: click **Allow**.
-2. The browser asks to confirm: click **Add extension**. It keeps the extension up to date.
-3. Go to a web page and click a download link, for example a ZIP or an EXE: MDM opens **Download File Info**. Click **Start Download**.
-
-Helium installs it from the same page, as long as Helium may download extensions: see [Helium](browser-integration.md#helium).
-
-## Without the store
-
-When a browser can't use its store (a computer managed by an organization, or a build of your own), add the extension by hand:
-
-1. Open your browser's extensions page: type `chrome://extensions`, `edge://extensions` or `brave://extensions` in the address bar.
-2. Turn on **Developer mode**.
-3. Click **Load unpacked**.
-4. Choose the `extension\chromium` folder inside MDM's folder. If you installed MDM for yourself, that is `%LOCALAPPDATA%\Programs\MazeDownloadManager\extension\chromium`; you can paste that path into the folder box.
-5. **MazeDownloadManager** appears. Make sure it is turned on.
-6. Go to a web page and click a download link, for example a ZIP or an EXE.
-7. MDM opens **Download File Info** instead of the browser downloading the file. Click **Start Download**.
-
-You don't need to start MDM first: if it isn't running, it starts by itself.
+1. In MDM's **Add MazeDownloadManager to your browser** window, click **Add the extension** beside Firefox, then **Open browser**.
+2. Click the address bar, paste (**Ctrl+V**) and press **Enter**. Or type `about:debugging#/runtime/this-firefox` yourself.
+3. Click **Copy file** in MDM, then **Load Temporary Add-on...** in Firefox.
+4. Paste (**Ctrl+V**) into the file name box and open that file: `mdm-firefox.xpi`, in the `extension` folder inside MDM's folder.
 
 ## Choose what MDM takes
 

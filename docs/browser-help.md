@@ -47,11 +47,6 @@ The browser started MDM's helper, but it stopped before answering. Security soft
 ## MDM doesn't accept this copy of the extension
 MDM's helper serves only its own extension. The browser says this copy isn't one it knows.
 
-- **MDM 0.2.x with the extension from the Chrome Web Store?** The store's copy needs a newer MDM:
-  0.2.x knows only the copy in its own folder. Update MDM with **Help → Check for updates...**.
-  Until then, remove the store's copy
-  and load the one in MDM's folder instead (`extension\chromium`, see
-  [Browser integration](browser-integration.md#chrome-edge-brave-opera-and-vivaldi)).
 - **Two copies installed?** Open the browser's extensions page (`chrome://extensions`, `edge://extensions`, `brave://extensions`) and keep only one **MazeDownloadManager**.
 - **A copy from elsewhere?** Remove it and add the extension as MDM's **Add MazeDownloadManager to your browser** window shows (see [Browser integration](browser-integration.md)).
 - **An older MDM?** Update MDM: a newer extension may have an ID an old helper doesn't know.
@@ -71,6 +66,20 @@ If MDM says it's up to date, there's nothing for you to do: everything keeps wor
 A download carries its site's cookies (and a form's data) to MDM. A few sites set so many that together they exceed what MDM accepts from the browser (1 MB). The browser kept this one. Signing out and back in to the site usually trims them.
 
 **Download all links** and **Download selected links** send a long list of links in parts of up to 1 MB, so a page with tens of thousands of links reaches Link grabber whole. A single link longer than that, which no server takes, can't be sent: it is left out, the others still reach Link grabber, and this page opens to say so. When a site's cookies alone fill the 1 MB, no link can go with them: sign out and back in to the site, as above.
+
+<a id="image-as"></a>
+
+## Download image or Download image as did nothing on a page
+**Download image as** needs the newest MazeDownloadManager on this computer: update it, and in the extension's **Settings** send downloads to this computer. A picture written into the page itself has no address, so MDM can't download it: save it with the browser, or use **Copy image as PNG**.
+
+**Copy image as PNG** works only on pages with `https`, with the page in front, and browsers allow it only for a few seconds after your right-click. When MDM says the browser didn't allow it, click the page and try again. More in [Pictures: Download image as](browser-integration.md#pictures-download-image-as).
+
+<a id="page-as"></a>
+
+## Download page as did nothing on a page
+Browsers let no extension read their own pages (settings, a new tab), their extension store, or a PDF they show: save those with the browser. On other pages, reload the page and try again.
+
+**Download page as** needs the newest MazeDownloadManager on this computer: update it, and in the extension's **Settings** send downloads to this computer. More in [Pages: Download page as](browser-integration.md#pages-download-page-as).
 
 <a id="options"></a>
 
@@ -114,7 +123,7 @@ A copy loaded with **Load unpacked** (Chrome, Edge, Brave, Opera, Vivaldi) or **
 <a id="firefox-temporary"></a>
 
 ## Firefox forgets the extension after a restart
-An add-on loaded with **Load Temporary Add-on** (from `about:debugging`) is removed when Firefox closes. Remove it and install the add-on from [its page on addons.mozilla.org](https://addons.mozilla.org/firefox/addon/mister-download-manager/) instead: Firefox keeps that one, and updates it.
+An add-on loaded with **Load Temporary Add-on** (from `about:debugging`) is removed when Firefox closes. The add-on isn't on addons.mozilla.org yet, so add it again after each restart: see [the steps](guide-catch-browser-downloads.md#in-firefox).
 
 <a id="linux-sandbox"></a>
 

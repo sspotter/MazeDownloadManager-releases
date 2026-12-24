@@ -16,7 +16,7 @@ The examples use Windows' paths; on macOS and Linux the programs have the same n
 ## The app's command line
 
 ```
-misterdownloadmanager.exe /d URL [/p folder] [/f name] [/a] [/n] [/s]
+mazedownloadmanager.exe /d URL [/p folder] [/f name] [/a] [/n] [/s]
 ```
 
 | Switch | What it does |
@@ -34,15 +34,15 @@ misterdownloadmanager.exe /d URL [/p folder] [/f name] [/a] [/n] [/s]
 Switches can start with `/` or `-`, in any case. If MDM is running, the command goes to it; if not, MDM starts and carries it out. For example:
 
 ```
-misterdownloadmanager.exe /d https://example.com/files/report.pdf /p D:\Reports /n
-misterdownloadmanager.exe /d https://example.com/big.iso /a
-misterdownloadmanager.exe /s
+mazedownloadmanager.exe /d https://example.com/files/report.pdf /p D:\Reports /n
+mazedownloadmanager.exe /d https://example.com/big.iso /a
+mazedownloadmanager.exe /s
 ```
 
 ### Check that MDM can run here
 
 ```
-misterdownloadmanager.exe --self-check
+mazedownloadmanager.exe --self-check
 ```
 
 Checks what MDM needs to run on this computer, without opening a window and without reading or
@@ -68,7 +68,7 @@ needed, or not something it can check on this system). A program that can't star
 answer: Windows then ends it with its own code, such as `0xC0000135` (a library not found) or
 `0xC000007B` (the wrong library), which the setup reads as a missing runtime.
 
-MDM's window is a windowed program: in PowerShell, `.\misterdownloadmanager.exe --self-check |
+MDM's window is a windowed program: in PowerShell, `.\mazedownloadmanager.exe --self-check |
 Out-Host; $LASTEXITCODE` waits for it and shows the code. For testing, `MDM_SELF_CHECK_TEST=renderer`
 (any of the names above, comma-separated) makes those checks report missing, and
 `MDM_SELF_CHECK_TEST=cannot-start` makes the program end as Windows' loader ends one that can't
@@ -166,7 +166,7 @@ Other programs can ask the running app what it is downloading, and pause, start,
 
 An unknown question or action is answered `{"error": "…"}`, as is a question while the API is off (then with `"code": "api-off"`, for programs to check: the error text may change). A wrong token is answered `denied`. When MDM is already handling as many requests as it takes at once, it answers `busy`: nothing was done, and the line can be sent again a moment later.
 
-A command (answered `ok`) may carry an `"id"` of your own: letters, digits and `-`, at most 64, different for each command. If its answer doesn't come back (the line closed, or a wait ran out), send the same line again with the same `id`: MDM does it once, however many of those lines reach it, and answers `ok` to each. Without an `id`, each line is a new command. A second launch of the program (`misterdownloadmanager.exe /d …`, `/exit`) does this by itself.
+A command (answered `ok`) may carry an `"id"` of your own: letters, digits and `-`, at most 64, different for each command. If its answer doesn't come back (the line closed, or a wait ran out), send the same line again with the same `id`: MDM does it once, however many of those lines reach it, and answers `ok` to each. Without an `id`, each line is a new command. A second launch of the program (`mazedownloadmanager.exe /d …`, `/exit`) does this by itself.
 
 Every request and answer is described, field by field, in a JSON Schema: [automation-api.schema.json](automation-api.schema.json). It is made from the code the app answers with, so it stays exact; programs can check what they send and read against it, or generate their types from it.
 

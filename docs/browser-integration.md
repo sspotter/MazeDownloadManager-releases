@@ -13,22 +13,18 @@ Browsers built on them work too: Chromium and Helium take the extension as Chrom
 Browser integration has two parts: a small helper program that the browser talks to, and the extension itself.
 
 1. Install MDM with the setup and keep **Set up browser integration (Chrome, Edge, Brave, Firefox)** ticked. This registers the helper. (The portable copy can't do this; see [Portable mode](portable.md).) On Linux and macOS MDM registers it itself, each time it starts, for the browsers installed then.
-2. Add the extension to each browser you use, as below: Firefox from its add-ons store, the others from the Chrome Web Store. On the first start this is a step of the setup window. Until a browser's extension has reached MDM, MDM's **Add MazeDownloadManager to your browser** window opens at each later start: it lists the browsers it found, and **Add the extension** opens the store's page in that browser. **Install it by hand** opens the steps for loading it without the store; **Don't ask again** stops the window.
+2. Add the extension to each browser you use, as below. On the first start this is a step of the setup window. Until a browser's extension has reached MDM, MDM's **Add MazeDownloadManager to your browser** window opens at each later start: it lists the browsers it found, and **Add the extension** opens the steps for that browser, with buttons that open it and copy what you paste. **Install it by hand** opens this guide's own steps; **Don't ask again** stops the window.
 
-![Add MazeDownloadManager to your browser: each browser found, with a button to its store page](images/help/browser-offer.webp)
-*MDM's own window opens each browser's store page for you.*
+![Add MazeDownloadManager to your browser: each browser found, with a button that adds the extension](images/help/browser-offer.webp)
+*MDM's own window leads you through it for each browser.*
 
 ### Firefox
 
-Firefox 115 or later is needed. Firefox before 127 (ESR 115, on Windows 7 and 8.1) gives the add-on no access to web sites until you allow it: the toolbar button's popup then says so, and its **Allow on all sites** button asks Firefox for it once. Install the add-on from its page on addons.mozilla.org, [MazeDownloadManager](https://addons.mozilla.org/firefox/addon/mister-download-manager/): click **Add to Firefox**. Firefox keeps it updated. Zen and LibreWolf install it from the same page. (MDM's **Add MazeDownloadManager to your browser** window opens that page for you.)
-
-For developers, Firefox can also load the add-on by hand: in `about:debugging`, **This Firefox → Load Temporary Add-on...**, choose `mdm-firefox.xpi`, which comes with MDM: in the `extension` folder where it is installed on Windows (as below), in `/usr/share/misterdownloadmanager` from the Linux packages. Firefox keeps that copy only until it restarts, and it doesn't update itself; its toolbar button's popup says so. The add-on from addons.mozilla.org is the one to use.
+Firefox 115 or later is needed. Firefox before 127 (ESR 115, on Windows 7 and 8.1) gives the add-on no access to web sites until you allow it: the toolbar button's popup then says so, and its **Allow on all sites** button asks Firefox for it once. The add-on isn't on addons.mozilla.org yet, so Firefox, Zen, LibreWolf and Waterfox keep it only until they close. In `about:debugging`, **This Firefox → Load Temporary Add-on...**, choose `mdm-firefox.xpi`, which comes with MDM in the `extension` folder where it is installed. MDM's window copies both for you: see [the steps](guide-catch-browser-downloads.md#in-firefox).
 
 ### Chrome, Edge, Brave, Opera and Vivaldi
 
-Install the extension from its page in the Chrome Web Store, [MazeDownloadManager](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp): click **Add to Chrome**. In Edge the button is **Get**: Edge first asks to **Allow extensions from other stores** (click **Allow**), then **Add extension**. The browser keeps it updated. MDM's **Add MazeDownloadManager to your browser** window opens that page in each browser for you, and Chrome may offer it by itself at its next start once MDM is installed.
-
-To load it by hand instead (a browser that can't use the store, or a build of your own): its files are in the `extension` folder where MDM is installed: `%LOCALAPPDATA%\Programs\MazeDownloadManager\extension` if you installed it for yourself, or `Program Files\MazeDownloadManager\extension` if you installed it for everyone. Every release also has them as their own download, `...-extension-chromium.zip` (unzip it first).
+The extension isn't in the Chrome Web Store yet, so you load it once per browser, and MDM's window leads you through it. Its files are in the `extension` folder where MDM is installed: `%LOCALAPPDATA%\Programs\MazeDownloadManager\extension` if you installed it for yourself, or `Program Files\MazeDownloadManager\extension` if you installed it for everyone. Every release also has them as their own download, `...-extension.zip` (unzip it first).
 
 1. Open the extensions page: `chrome://extensions`, `edge://extensions` or `brave://extensions`.
 2. Turn on **Developer mode**.
@@ -38,9 +34,7 @@ To load it by hand instead (a browser that can't use the store, or a build of yo
 
 ### Helium
 
-[Helium](https://helium.computer/) installs the extension from the same page in the Chrome Web Store: click **Add to Chrome**. Helium fetches extensions through its own services, so this works only while they're allowed. If Helium says **Extension downloads are disabled**, open `helium://settings/privacy/services` (**Settings → Privacy and security → Helium services**), turn on **Allow connecting to Helium services** and **Proxy extension downloads and updates**, and click **Add to Chrome** again. With those off, load the extension by hand instead, as above (`chrome://extensions` works in Helium too).
-
-MDM's setup registers the helper where Helium looks for it, on Windows, Linux and macOS. On Linux and macOS MDM also offers the extension to Helium, through Helium's own services, so with them allowed it arrives by itself at Helium's next start (on macOS Helium asks first: **New extension added** in its menu, where you turn it on). The Linux packages (.deb, .rpm) leave that to the window below, writing nothing in your home folder. On Windows Helium can't be offered the extension this way: MDM's **Add MazeDownloadManager to your browser** window opens the store's page in Helium when Helium was installed with its setup; Helium from its zip isn't found there, so open the store's page in it yourself. Helium presents itself as Google Chrome, on purpose, so in **Options → General → Capture downloads from the following browsers** it is **Google Chrome**.
+[Helium](https://helium.computer/) loads the extension as Chrome does, above: `chrome://extensions` works in it too. MDM's setup registers the helper where Helium looks for it. Helium from its zip isn't found by MDM's window: follow the steps in it yourself. Helium presents itself as Google Chrome, on purpose, so in **Options → General → Capture downloads from the following browsers** it is **Google Chrome**.
 
 ### Safari (macOS)
 
@@ -177,6 +171,19 @@ proxy.
 In both, the proxy's login is never read: a proxy that asks for the VPN extension's own login
 can't be shared, and the download says so rather than going without it.
 
+### Volume of a site
+
+When the page has a video or a sound player, the popup shows **Volume on** the site above its tabs: a slider from 0 to 600%, with a mark at 100%. The page follows as you move it. The level is kept for the site and comes back on your next visits; **Reset** puts it back to 100%. **Settings → Volume by site** lists every site you changed, with **Reset** for each and **Reset all**. It works without MDM running. In a private window the level is forgotten when the browser closes.
+
+Above 100%, loud parts are held down, so a sound that is already loud gains less than a quiet one. A very loud one can still distort at high levels.
+
+- **This player's sound can't be boosted**: the site protects its video, or the file comes from another server that doesn't let the page read its sound. The browser would mute it, so it is left as it is. It also says so when another volume extension already has the player: switch that one off and reload the page.
+- **Click anywhere on the page to start it**: browsers let a page change its sound only once you clicked on it.
+- **This player went silent**: the page gave a boosted player a new video that can't be boosted. Click **Reset**, then reload the page.
+- After the extension is updated or reloaded, pages already open play at 100% until you reload them.
+
+It isn't in the Safari extension.
+
 ### Qualities in the popup
 
 **This page** in the toolbar button's popup lists the qualities of the video playing in the tab, with the same filters and the same lines as the button's menu: it is the menu's own list, so a filter you pick in one is the filter of the other. Pick a line to download it; the button over the video says how it goes. MDM looks the video up only when you open **This page**, never just because the popup opened.
@@ -246,13 +253,68 @@ looks each one up for its real name and size, and you tick there the ones to dow
 
 ## Right-click: Download with MazeDownloadManager
 
-Right-click a link, a video, a sound or a picture and choose **Download with MazeDownloadManager**. MDM downloads it whatever its type: you asked for it, so the file types list and the excluded sites don't apply here (they only decide which downloads MDM takes over by itself). A video that plays as a stream goes to the **Download video** window with the stream its player loaded (HLS or DASH), as the [button over videos](#the-download-button-over-videos) sends it, with your cookies for the stream's server and what the browser sent with the stream (its referrer and origin, else the page as the referrer).
+Right-click a link, a video or a sound and choose **Download with MazeDownloadManager**. MDM downloads it whatever its type: you asked for it, so the file types list and the excluded sites don't apply here (they only decide which downloads MDM takes over by itself). A video that plays as a stream goes to the **Download video** window with the stream its player loaded (HLS or DASH), as the [button over videos](#the-download-button-over-videos) sends it, with your cookies for the stream's server and what the browser sent with the stream (its referrer and origin, else the page as the referrer).
 
 Select part of a page and right-click it for **Download selected links with MazeDownloadManager**, or right-click the page for **Download all links with MazeDownloadManager**: the links open in **[Link grabber](link-grabber.md)**, sorted into packages, where you tick the ones you want. A page with tens of thousands of links works too: the extension sends a long list in parts, and Link grabber shows it once they are all in.
 
 **Download all links** also sends the pictures located on the page and in its frames (its images, each at the largest size the page lists for it, as **[Find images](#images-on-this-page)** finds them, none left out by size or type), and **Download selected links** those in the selection. Link grabber hides them while its **Hide images located on this web page** is ticked, as it is each time such a list comes: untick it to see the pictures and tick the ones you want. A link to a picture is a link and always shows, even when the same picture is also shown on the page. Background pictures set by the page's styles aren't sent.
 
 If MDM can't be reached when you choose one of these, the help page opens at the section that explains why.
+
+### Pictures: Download image as
+
+Right-click a picture, open **MazeDownloadManager** and choose:
+
+- **Download image**: the picture as the site has it.
+- **Download image as** → **JPG**, **PNG**, **WebP**, **AVIF**, **GIF**, **BMP** or **ICO**: MDM downloads the picture, changes it to that type, and keeps only the new file. The download starts at once, without the Download File Info window.
+- **Download image as** → **WebM video** or **MP4 video**: a video of a moving GIF or WebP.
+- **Download image as WebP** (or the type you picked last), above **Download image as**: that type again, in one click. It shows once you've picked a type. A type picked in a private window isn't remembered.
+- **Download image as → Choices: size, quality...**: a window with a preview, the type, a smaller width, the quality (JPG and AVIF), White or Black behind a see-through picture, an icon's sizes and shape, the file name and the folder. It shows how large the new file will be.
+- **Copy image as PNG**: puts the picture on the clipboard as PNG, see-through parts included. Nothing is downloaded.
+- **Download all images as** → **Their own types**, **JPG**, **PNG**, **WebP** or **AVIF**, also on the page itself: the page's pictures, each once, in Link grabber. Tick the ones you want there. Each is changed to that type as it comes in. When they are all done, one message says how many could not be changed and why; those stay as the site has them.
+
+On a picture that is also a link, these take the picture; **Download with MazeDownloadManager** takes what the link opens.
+
+What to expect:
+
+- MDM reads JPG, PNG, WebP, AVIF, GIF, BMP, ICO and SVG pictures, whatever their name says. One that already is of the type you chose stays exactly as it is.
+- JPG and BMP can't be see-through: the picture gets a white background.
+- WebP files are saved without any loss, so they have no quality setting.
+- An ICO file holds the picture at 16, 32, 48 and 256 pixels, whole, with clear edges. Sizes larger than the picture are left out.
+- A moving GIF saved as WebP, or a moving WebP saved as GIF, keeps moving, with the same times and the same number of repeats. As any other picture type you get its first picture, as you do from a moving PNG or AVIF. MDM says so in the download's description.
+- **WebM video** and **MP4 video** need a moving GIF or WebP and ffmpeg. A picture that doesn't move stays as it is, and MDM says so. Without ffmpeg MDM opens its **Helpers** window, where you can install it; then use **Redownload**. A WebM stays see-through; an MP4 gets a white background and sides of an even number of pixels, 16 at least. A video plays as often as its player repeats it.
+- A frame shown for 10 milliseconds or less counts as 100, as browsers show it.
+- **Stop** ends a change that takes too long, and the file stays as the site has it. The largest that can be changed are about four billion pixels, all frames together, and for a video about nine million in one frame.
+- An SVG drawing with letters or pictures in it can't be changed, and neither can some AVIF files (made of tiles, or damaged). When MDM can't change a picture it says why and keeps the file as the site has it.
+- A picture written into the page itself has no address to download: save it with the browser, or use **Copy image as PNG**.
+- **Copy image as PNG** works on pages with `https`, up to 30 MB: browsers let no other page put a picture on the clipboard. The page has to be in front, and browsers allow it only for a few seconds after your right-click: when it says the copy wasn't allowed, click the page and try again. In a private window, a picture from another site is asked for without your sign-in there.
+- When your downloads go to another MDM, only **Download image**, **Copy image as PNG** and **Their own types** work.
+
+### Pages: Download page as
+
+Right-click a page, open **MazeDownloadManager** and choose a type under **Download page as**. MDM saves the page as you see it now, signed in or not, and adds it to the list as a finished download, in the folder of its category.
+
+- **HTML file, everything inside**: one file with the page's pictures, fonts and styles in it. It opens without the internet.
+- **HTML with a folder (.zip)**: the same, with the page's files beside it.
+- **PDF**: made on your computer by Microsoft Edge or Google Chrome, without opening a window. It can take half a minute. When neither is there, or it can't print the page, MDM saves the HTML file and says why.
+- **Picture of the whole page**: a PNG from the top of the page to its end. The page scrolls while its picture is taken; keep its tab in front.
+- **Text (.md)**: the page's words with its headings, links, lists and tables, as Markdown.
+- **This page and pages it links to...**: a ZIP of up to 500 pages of the same site, one asked for after the other, whose links work between them. Links that sign out, delete or buy are never followed.
+- **Choices: what to keep...**: a window with the type, the file name, and whether to keep pictures, fonts, video and sound, scroll down first so late pictures load, leave out cookie boxes and pop-ups, or keep only the article.
+
+Also in the menu:
+
+- On selected text, **Download selection as** → **HTML** or **Text (.md)**.
+- On a link, **Download linked page as HTML** saves the page behind it without opening it. A page that makes its text with scripts comes out nearly empty, and MDM says so: open it and save it there. When the link looks like it signs out, deletes or buys something, MDM asks first.
+- On a page or a link, **Download table as** → **CSV** or **Excel (.xlsx)** saves the table under the pointer.
+
+What to expect:
+
+- The saved page is a still copy. Its scripts are left out, so buttons and searches don't work, and it loads nothing from the internet. Text you typed into its forms is in it, as you see it; passwords, card numbers, one-time codes and hidden form values are left out.
+- A save that takes more than five seconds shows a small window with **Stop**. For a copy of several pages, **Stop** keeps those already there; closing the window keeps nothing.
+- When files couldn't be read, or a long page was cut, one message says so at the end.
+- **Redownload** is off for a saved page: save it from the browser again.
+- It isn't in the Safari extension, and doesn't work when your downloads go to another MDM.
 
 ## The download button over videos
 

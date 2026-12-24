@@ -7,6 +7,8 @@ Short answers to the questions people ask about MazeDownloadManager, each with t
 ## Catching browser downloads
 
 - [How do I stop MDM from catching downloads from a site?](guide-stop-catching-downloads.md) Also: one file type, one browser, one click, copied links, or the browser integration as a whole.
+- [How do I make a site's videos louder?](browser-integration.md#volume-of-a-site)
+- [How do I save a web page as HTML, PDF or a picture?](browser-integration.md#pages-download-page-as)
 - [How do I hide the Download video button over videos?](guide-hide-video-button.md) Everywhere, on one site, or smaller.
 - [How do I start downloads without the Download File Info window?](guide-skip-download-windows.md) Also: the progress window and the Download complete window.
 - [Why does a download start before I click Start Download?](guide-skip-download-windows.md#starts-before-start) Also: [two windows open when a download starts](guide-skip-download-windows.md#two-windows), [the progress window won't minimize to the taskbar](guide-skip-download-windows.md#progress-on-taskbar), [one Download complete window for a playlist or a batch](guide-skip-download-windows.md#download-complete).

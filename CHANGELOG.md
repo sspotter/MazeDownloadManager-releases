@@ -3,6 +3,34 @@
 Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 `.github/workflows/release.yml`).
 
+## [1.6.6] - 2026-12-24
+
+### Added
+
+- **Copy image as PNG, in the browser's right-click menu**: the picture on the clipboard, see-through
+  parts included, without a download.
+- **Download all images as, in the browser's right-click menu**: the page's pictures in Link
+  grabber, each saved in its own type or as JPG, PNG, WebP or AVIF.
+- **Download image as, in the browser's right-click menu**: save a picture as JPG, PNG, WebP, AVIF,
+  GIF, BMP or ICO, whatever type the site uses, and a moving GIF or WebP also as a WebM or MP4
+  video. **Choices...** also sets its width, quality, background, icon sizes, name and folder, with
+  a preview. The type you picked last is one click away, and **Download image** saves it as it is.
+- **Download page as, in the browser's right-click menu**: save the page you see, signed in or not,
+  as one HTML file, a ZIP, a PDF, a picture of the whole page or text, or a copy of the page and
+  those it links to. **Choices...** sets what to keep. A selection, the page behind a link and a
+  table (CSV or Excel) have commands of their own.
+- **A site's volume, up to 600%, in the browser extension**: the toolbar button's popup has a
+  volume slider for the page's videos and music, kept for each site; **Settings → Volume by site**
+  lists the sites you changed. Players the browser would mute are left as they are, and the popup
+  says why.
+
+### Changed
+
+- **Add the extension adds MazeDownloadManager's own**: the **Add MazeDownloadManager to your
+  browser** window opens short steps for that browser, with buttons that open it and copy the
+  address and the folder to paste. It no longer opens the original program's page in the browser's
+  store, and the setup no longer has Chrome offer that program's extension.
+
 ## [1.6.5] - 2026-12-23
 
 ### Added

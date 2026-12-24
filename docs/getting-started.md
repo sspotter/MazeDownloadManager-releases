@@ -12,9 +12,9 @@ Every version is on the [Releases](https://github.com/sspotter/MazeDownloadManag
 
 | File | What it is |
 |---|---|
-| `MisterDownloadManager-<version>-setup.exe` | The installer. Pick this one unless you have a reason not to. It can set up browser integration and open `.torrent` files and magnet links with MDM. |
-| `MisterDownloadManager-<version>-portable.zip` | A portable copy. The download list and settings stay in a `data` folder next to the program, and nothing is written to the registry. Browser integration needs the installer. See [Portable mode](portable.md). |
-| `MisterDownloadManager-<version>-x64.zip` | The same programs without an installer. It keeps its data in `%APPDATA%\misterdownloadmanager`, like an installed copy. |
+| `MazeDownloadManager-<version>-setup.exe` | The installer. Pick this one unless you have a reason not to. It can set up browser integration and open `.torrent` files and magnet links with MDM. |
+| `MazeDownloadManager-<version>-portable.zip` | A portable copy. The download list and settings stay in a `data` folder next to the program, and nothing is written to the registry. Browser integration needs the installer. See [Portable mode](portable.md). |
+| `MazeDownloadManager-<version>-x64.zip` | The same programs without an installer. It keeps its data in `%APPDATA%\misterdownloadmanager`, like an installed copy. |
 
 These three are for 64-bit Windows on an Intel or AMD processor (x64), the usual PC. From
 version 0.6.0, each comes for two more kinds of PC too, with the processor in its name:
@@ -147,7 +147,7 @@ Browser integration is set up by MDM itself at each start (the browsers installe
 
 ## Install with the setup
 
-1. Run `MisterDownloadManager-<version>-setup.exe`.
+1. Run `MazeDownloadManager-<version>-setup.exe`.
 2. Choose the language. Windows' display language is already selected. The setup offers every language MDM has, and MDM starts in the one you pick.
 3. Choose whether to install for you only or for everyone on the computer. For you only needs no administrator rights and goes to `%LOCALAPPDATA%\Programs\MazeDownloadManager`. For everyone goes to `Program Files`.
 4. Pick what the setup should do:
@@ -159,7 +159,7 @@ Browser integration is set up by MDM itself at each start (the browsers installe
 
 If MDM is already running, the setup asks it to save and close first. To update, use **Help → Check for updates → Update now**, or run the setup of the new version (or update with [WinGet](#with-winget)); your list and settings stay.
 
-Browser integration needs one more step in each browser: adding the extension. In Firefox, click **Add to Firefox** on [its page on addons.mozilla.org](https://addons.mozilla.org/firefox/addon/mister-download-manager/); in Chrome, Edge, Brave, Opera and Vivaldi, **Add to Chrome** on [its page in the Chrome Web Store](https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp). [Browser integration](browser-integration.md) shows how.
+Browser integration needs one more step in each browser: adding the extension. MDM's **Add MazeDownloadManager to your browser** window leads you through it: see [Catch downloads from your browser](guide-catch-browser-downloads.md).
 
 ### Uninstall
 
@@ -168,7 +168,7 @@ Uninstall MDM from Windows **Settings → Apps**. The uninstaller asks whether t
 ## Use a zip copy
 
 1. Unzip the file to a folder you can write to (not straight into `Program Files`).
-2. Run `misterdownloadmanager.exe`.
+2. Run `mazedownloadmanager.exe`.
 
 The zips hold the same programs as the setup: the app, `mazedownloadmanager-cli.exe` (downloads from the command line; see [Command line and automation](command-line.md)) and the `extension` folder.
 

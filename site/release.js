@@ -3,7 +3,7 @@
 (async () => {
   const REPO = "sspotter/MazeDownloadManager-releases";
   const FROM = `https://github.com/${REPO}/releases/download/`;
-  const ENDS = { setup: "-setup.exe", portable: "-portable.zip", x64: "-x64.zip", extension: "-extension.zip", source: "-source.zip" };
+  const ENDS = { setup: "-setup.exe", portable: "-portable.zip", x64: "-x64.zip", extension: "-extension.zip", apk: "-android-arm64-v8a.apk", source: "-source.zip" };
   const $ = (s, el = document) => el.querySelector(s);
   const size = (n) => (n >= 1e6 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.ceil(n / 1024)} KB`);
   // GitHub's answer; when it is busy (60 questions an hour for one internet address), the copy the
@@ -29,6 +29,8 @@
       typeof x.browser_download_url === "string" && x.browser_download_url.startsWith(FROM));
     if (!a) continue;
     found++;
+    // The Android app: shown from the first release that has it.
+    row.hidden = false;
     $("a", row).href = a.browser_download_url;
     if (a.size > 0) $(".size", row).textContent = kind === "setup" ? `${a.name}, ${size(a.size)}` : size(a.size);
     const sum = /^sha256:([0-9a-f]{64})$/i.exec(a.digest || "");

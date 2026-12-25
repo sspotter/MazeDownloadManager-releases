@@ -2,26 +2,28 @@
 
 [← Back to docs index](README.md)
 
-MDM runs on Android phones and tablets (Android 8.0 or later) from version 0.6.0, with the same
+MDM runs on Android phones and tablets (Android 8.0 or later) with the same
 download engine as on a computer and an interface laid out for a finger.
 
 ## Get it
 
-The Android files are on the [Releases](https://github.com/sspotter/MazeDownloadManager-releases/releases)
-page, with `android` in their names:
+From version 1.6.7, each release on the [Releases](https://github.com/sspotter/MazeDownloadManager-releases/releases)
+page has one Android file, `...-android-arm64-v8a.apk`, for phones and tablets with a 64-bit ARM
+processor (most since 2017).
 
-| File ending | For |
-|---|---|
-| `-android-universal.apk` | Any phone or tablet: take this one if you're not sure. |
-| `-android-arm64-v8a.apk` | Most phones (2017 and newer), smaller. |
-| `-android-armeabi-v7a.apk` | Older phones. |
-| `-android-x86_64.apk` | Chromebooks and emulators. |
-
-Open the file on the phone and let Android install it. The APKs are the **full edition**. A
+Open the file on the phone and let Android install it. The APK is the **full edition**. A
 **Google Play edition** is coming to Google Play; it never downloads from YouTube or its video
 servers, and never updates its helper programs by itself (the store updates the app). Everything
 else is the same. How the computer treats the two editions when you send a download:
 [Control MDM from your phone](remote-control.md#editions).
+
+## Update it
+
+**Settings → About → Check for updates** says when there is a new version and what is new in it.
+**Update now** downloads it, checks it against the release's signed list and opens Android's
+installer, which asks you to confirm. The first time, Android also asks you to allow installs from
+MDM: allow it, go back and choose **Update now** again (the file isn't downloaded twice). Your downloads and settings stay. **Check for updates at every start**, on the same page, lets
+MDM look by itself.
 
 ## What is there
 

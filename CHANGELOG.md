@@ -3,6 +3,37 @@
 Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 `.github/workflows/release.yml`).
 
+## [1.6.7] - 2026-12-25
+
+### Added
+
+- **The Android app updates itself**: **Settings → About → Check for updates → Update now** downloads
+  the new version, checks it and opens Android's installer. It can also look by itself at every
+  start, and each release now has the Android app's file.
+- **Download from a terminal, or by asking an AI assistant**: `mdm`, a space and a link puts a
+  download in MDM's own list, starting MDM if it isn't running, and says its number. `--wait` shows
+  the progress until it ends, `mdm status` lists the downloads as a table (`--watch` keeps it
+  current), and a text file of links goes in at once, together in one folder. Videos ask which
+  quality, playlists which videos. An AI assistant can do the same through MDM's MCP server, which
+  now says what really became of each download, takes many links, lists a page's files and a
+  playlist's videos, limits the speed, starts a queue at a time and retries failed downloads.
+  **Options → Remote → Command line and agents...** turns the `mdm` command on, copies what connects
+  an assistant, and says what programs may do: only add (the default), also control the list, or
+  also delete files. Programs that deleted files through the automation API before need that last
+  tick now.
+- **Open MazeDownloadManager**, a button in **Download episodes** while the episodes are added,
+  brings up the main window with their downloads.
+
+### Changed
+
+- **Everything new since 1.6.4 is translated**: 83 of MDM's 86 languages have every text again.
+  Quechua, Māori and Cherokee still show some of the new ones in English.
+
+### Fixed
+
+- **Open browser**, the button in the window that adds the extension to a browser, was in English
+  in every language.
+
 ## [1.6.6] - 2026-12-24
 
 ### Added

@@ -27,6 +27,7 @@ branches and the category or queue you were looking at.
 | **Time left** | While it downloads. |
 | **Download duration** | How long the download was active (`MM:SS` or `HH:MM:SS`): only while it ran and wasn't waiting to retry, so paused, queued and stopped time, the time MDM was closed and torrent seeding don't count. Blank for a download that began before MDM kept this time. Hidden by default; enable it from the column header menu or **Columns...**. |
 | **Average speed** | What came in over that active time (its size so far divided by its **Download duration**), so a download that was paused or waited isn't counted slower. Blank until it has active time. Hidden by default, like **Download duration**. |
+| **Added by** | The program that sent the download: **Terminal**, or an [AI assistant](ai-assistants.md)'s name. Blank for your own. Hidden by default: right-click the column titles to show it. |
 | **Transfer rate** | The current speed. |
 | **Upload speed** | A torrent: what it sends to peers, while it runs. |
 | **Peers** | A torrent's connected peers while it runs, seeders and leechers alike. |
@@ -51,7 +52,7 @@ branches and the category or queue you were looking at.
   **Alt+Up** and **Alt+Down** move it, **Enter** is **OK**. **File Name** always shows.
 
 MDM remembers the columns, their widths and the sort order. A list from an earlier version gets
-**Save To** at its end (shown), and **Download duration** after **Time left** and **Average speed** after it (both hidden by default);
+**Save To** at its end (shown), **Added by** after **Added**, and **Download duration** after **Time left** and **Average speed** after it (all three hidden by default);
 right-click any column title or open **Columns...** to show or hide them.
 
 ## Filters

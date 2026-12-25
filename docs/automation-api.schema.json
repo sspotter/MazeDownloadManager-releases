@@ -187,6 +187,13 @@
             "null"
           ]
         },
+        "added_by": {
+          "description": "Who added it, when a program did and said so: `Terminal`, or an AI assistant's name.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "category": {
           "default": "",
           "description": "Its category's `key` (see [`CategoryInfo`]).",
@@ -293,6 +300,39 @@
         "status",
         "downloaded",
         "speed"
+      ],
+      "type": "object"
+    },
+    "DuplicateAnswer": {
+      "description": "A tracked add ([`crate::Command::track`]) of an address the list has already: nothing was\nadded. Read as an [`ErrorAnswer`] by a program that knows nothing of it.",
+      "properties": {
+        "code": {
+          "description": "[`DUPLICATE`].",
+          "type": "string"
+        },
+        "error": {
+          "description": "For people; its wording may change.",
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "id": {
+          "description": "The download already there, its file and its status ([`STATUSES`]).",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error",
+        "code",
+        "id",
+        "file",
+        "status"
       ],
       "type": "object"
     },
@@ -632,11 +672,22 @@
             "null"
           ]
         },
+        "again": {
+          "description": "With `track`: add it even if the list has this address already (under a numbered name).",
+          "type": "boolean"
+        },
         "api": {
           "default": null,
           "description": "Automation API: turn it on or off.",
           "type": [
             "boolean",
+            "null"
+          ]
+        },
+        "at": {
+          "description": "With the action `start_queue`: start it at this time instead of now, once: `HH:MM` (the\nnext time the clock says so) or `YYYY-MM-DD HH:MM`, in the computer's time.",
+          "type": [
+            "string",
             "null"
           ]
         },
@@ -650,6 +701,13 @@
         },
         "checksum": {
           "description": "The checksum the finished file must have, as the command line takes it (`sha256:…`, a\nbare hex value, …): `mdm_engine::verify::Hash` reads it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "client": {
+          "description": "Who asks, for people to read: `Terminal`, or the AI assistant's own name. Kept with a\ndownload it adds; says nothing about what it may do (any program can write any name).",
           "type": [
             "string",
             "null"
@@ -698,6 +756,13 @@
             "null"
           ]
         },
+        "fresh_url": {
+          "description": "With the action `refresh`: the new address its one download goes on from.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "google_account": {
           "anyOf": [
             {
@@ -737,10 +802,26 @@
             "null"
           ]
         },
+        "into": {
+          "description": "With `track`: a folder of this name inside the General category's, for links that belong\ntogether. `dir` goes before it.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "later": {
           "default": false,
           "description": "`/a`: add to the main queue, don't start.",
           "type": "boolean"
+        },
+        "limit_kb": {
+          "description": "With the action `limit`: the Speed Limiter for each download, in KB per second; 0 turns\nit off.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
         },
         "links": {
           "default": [],
@@ -958,6 +1039,10 @@
         "token": {
           "description": "The `token` from ipc.json (it changes at every start of the app).",
           "type": "string"
+        },
+        "track": {
+          "description": "With `url`: answer with what became of the add ([`api::AddAnswer`], or an error whose\n`code` says why not: [`api::DUPLICATE`]…) rather than `ok`, and open no window for it\nwhen it is `silent`. Asked for by the command line and the MCP server; without it an add\nis answered `ok` as it always was.",
+          "type": "boolean"
         },
         "url": {
           "default": null,
@@ -1292,12 +1377,25 @@
             "null"
           ]
         },
+        "id": {
+          "description": "A choice made with [`crate::Command::track`]: the download it became, or (state\n[`DUPLICATE`]) the one there already in that quality.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "message": {
           "description": "`failed` with [`lookup::ERROR`]: why, in MDM's words and language.",
           "type": [
             "string",
             "null"
           ]
+        },
+        "needs_ffmpeg": {
+          "description": "`ready`: the page has better qualities than `choices`, which need ffmpeg, and there is\nnone. False from an app older than the field.",
+          "type": "boolean"
         },
         "notice": {
           "anyOf": [
@@ -1365,6 +1463,29 @@
           "type": "string"
         }
       },
+      "type": "object"
+    },
+    "VideoPageAnswer": {
+      "description": "A tracked add of a video's page: nothing was added, as a quality comes first (`video_lookup`,\n`video_poll`, `video_pick`). Read as an [`ErrorAnswer`] by a program that knows nothing of it.",
+      "properties": {
+        "code": {
+          "description": "[`VIDEO_PAGE`].",
+          "type": "string"
+        },
+        "error": {
+          "description": "For people; its wording may change.",
+          "type": "string"
+        },
+        "quality": {
+          "description": "The quality the user set for programs: `ask`, `best`, a height (`1080`), `compatible` or\n`audio`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "error",
+        "code",
+        "quality"
+      ],
       "type": "object"
     },
     "VideoPick": {

@@ -74,9 +74,38 @@ Out-Host; $LASTEXITCODE` waits for it and shows the code. For testing, `MDM_SELF
 `MDM_SELF_CHECK_TEST=cannot-start` makes the program end as Windows' loader ends one that can't
 start; only `--self-check` reads it.
 
+## mdm in the terminal
+
+On Windows, **Options → Remote → Command line and agents... → Turn on the mdm command** lets you type `mdm` in any terminal opened from then on. (Elsewhere, and without it, the same commands are `mazedownloadmanager-cli`'s.) A link after it is a download in MDM's own list:
+
+```
+mdm https://example.com/big.iso
+mdm https://example.com/big.iso --wait
+mdm --from links.txt --into "Course videos"
+mdm "https://www.youtube.com/watch?v=..." -q 1080p
+mdm status --watch
+```
+
+MDM is started, hidden in the notification area, if it isn't running. Put an address with `&` in it in quotes.
+
+| Option | What it does |
+|---|---|
+| `--wait` | Shows the progress until the downloads end; exit code 0 when all are complete. Ctrl+C stops the waiting, not the downloads. |
+| `--from FILE` | The links in a text file, one a line (`-`: from standard input). |
+| `--into NAME` | Keeps them in a folder of this name inside MDM's download folder. `-o FOLDER` saves anywhere. |
+| `-q QUALITY` | For a video: `best`, a height (`1080p`), `compatible`, `audio` or `ask`. Without it: what the same window's **Video quality** says; when that is to ask, a numbered list to choose from. In a script, where nobody can answer, it lists the qualities and adds nothing. |
+| `--videos 1-5,8` | For a playlist: which of its videos (or `all`). |
+| `--later` | Queues them without starting: in the main queue, or with `--queue NAME` in that one. |
+| `--again` | Downloads a link once more that the list has already. Without it, `mdm` says which download that is and adds nothing, which is no failure (exit code 0). |
+| `-f NAME`, `-r PAGE` | The file's name (one link), the Referer. |
+
+`--wait` and `status` need listing turned on (the same window, or `api on`); adding doesn't.
+
+To download all the PDFs a page links to: `mdm page-files https://example.com/papers --type pdf | mdm --from -`.
+
 ## mazedownloadmanager-cli
 
-It comes with every download of MDM, next to the app (the installer puts it in MDM's folder). It works on its own: the app needn't run, except for `status` and `api`.
+It comes with every download of MDM, next to the app (the installer puts it in MDM's folder). It works on its own: the app needn't run, except for what works on its list (`status`, `pause`, `api` and the like).
 
 Its downloads leave the way the app's do: through **Options → Proxy / Socks** (no proxy, **Use system settings** (Windows' own settings on Windows; elsewhere the `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY` variables too) and the system's automatic configuration script, an automatic configuration script, fetched before the command starts, or a manual proxy with its login) and its **Network adapter**, with the DNS of **Options → Connection**. That covers `get`, `resume`, the video, playlist and gallery commands (yt-dlp and gallery-dl too), the `install-*` commands, and torrents when Torrent settings' **Use the proxy** is on. For one run, `--proxy` takes the place of Options' proxy: `none` (direct, yt-dlp and gallery-dl too, whatever the system's proxy), `system`, or a proxy's address, `http://127.0.0.1:7890`, `https://…`, `socks5://…`, `socks5h://…` (the proxy looks the sites' names up), `socks4://…`, `socks4a://…`. A password is never taken on the command line, where other programs can read it: write the user name in the address (`socks5://ann@127.0.0.1:1080`) and put the password in the `MDM_PROXY_PASSWORD` environment variable. `get` and `resume` also have `--dns` and `--adapter`, and `video-get` and `gallery-get` `--adapter` (`any` for none), for the same.
 
@@ -95,11 +124,16 @@ Its downloads leave the way the app's do: through **Options → Proxy / Socks** 
 | `torrent-info SOURCE` | A torrent's name, files (numbered) and size; `SOURCE` is a magnet link or a `.torrent` file. |
 | `torrent-get SOURCE [-o folder] [--files 0,2] [--use-existing]` | Download a torrent, or only some of its files. If some of its files are already in the folder, it stops and names them; `--use-existing` uses them instead (what matches is kept, the rest downloaded). With Torrent settings' **Add the trackers of this public list to public torrents** on, a public torrent gets the list's trackers too, as in the app. Any trackers you listed in Torrent settings' **Own trackers...** window are added to new public torrents the same way. |
 | `torrent-create PATH -o file.torrent` | Make a `.torrent` of a file or folder, a folder's files listed by name (peers find it through the DHT). |
-| `status [--id N] [-s status] [--search text] [-c category] [-q queue] [-l limit]` (or `list`) | The running app's downloads, as JSON, with their ids (the automation API must be on). Optional flags filter by id, status, search string, category or queue, or limit the count. |
+| `status [--id N] [-s status] [--search text] [-c category] [-q queue] [-l limit] [--watch]` (or `list`) | The running app's downloads with their ids: a table in a terminal, JSON when a program reads it or with `--json` (the automation API must be on). `--watch` shows the table again every second. Optional flags filter by id, status, search string, category or queue, or limit the count. |
 | `pause ID...`, `start ID...` | Pause running downloads, or start (resume) stopped, queued or failed ones, in the running app. |
 | `remove ID...`, `delete ID...` | Take downloads off the running app's list: `remove` keeps their files, `delete` deletes them too. A running download is paused first (`pause`). |
-| `add URL [-o folder] [-f name] [-c category] [-q queue] [--checksum hash] [-r referer] [--user-agent agent] [--cookie cookie] [--private] [-l] [-s]` | Hand a download to the running app. `-o` sets the folder, `-f` the file name, `-c` the category, `-q` the queue, `--checksum` sets the required hash, `-r` the referring page address (Referer header), `--user-agent` sets the request's User-Agent, `--cookie` sets the Cookie header (a cookie on the command line ends up in the shell's history; `-` reads it from standard input instead), `--private` marks it as a private window's download (kept apart from normal windows' downloads, saved in the list only while **Options → General → Keep private-window downloads in the list** is on, as it is by default), `-l` queues it without starting, and `-s` skips the Download File Info dialog. Prints `{"id": N}` on success. |
-| `start-queue [name] [-q name]`, `stop-queue [name] [-q name]` | Start or stop a download queue in the running app (automation API). Starts or stops the main queue if omitted. |
+| `add URL [-o folder] [-f name] [-c category] [-q queue] [--checksum hash] [-r referer] [--user-agent agent] [--cookie cookie] [--private] [-l] [-s]` | Hand a download to the running app. `-o` sets the folder, `-f` the file name, `-c` the category, `-q` the queue, `--checksum` sets the required hash, `-r` the referring page address (Referer header), `--user-agent` sets the request's User-Agent, `--cookie` sets the Cookie header (a cookie on the command line ends up in the shell's history; `-` reads it from standard input instead), `--private` marks it as a private window's download (kept apart from normal windows' downloads, saved in the list only while **Options → General → Keep private-window downloads in the list** is on, as it is by default), `-l` queues it without starting, and `-s` skips the Download File Info dialog. Prints `{"id": N}` on success, `{"id": null, "pending": true}` while a window in MDM asks you, or an error with a `code` (see [below](#what-it-understands)). |
+| `download LINK...` | What a link alone does: see [mdm in the terminal](#mdm-in-the-terminal). |
+| `page-files PAGE [--type pdf,epub]` | The files a web page links to, one address a line. |
+| `refresh ID URL` | Goes on with a stopped or failed download from a new address of the same file (automation API). |
+| `limit 2M`, `limit 500K`, `limit off` | The most each download may take a second (automation API). |
+| `skill` | Prints the text that teaches an [AI assistant](ai-assistants.md) to use these commands. |
+| `start-queue [name] [-q name] [--at 02:00]`, `stop-queue [name] [-q name]` | Start or stop a download queue in the running app (automation API). Starts or stops the main queue if omitted. `--at` starts it once at that time (`HH:MM` or `YYYY-MM-DD HH:MM`), if MDM is open then; a queue with a daily start in the Scheduler keeps it, and says so. |
 | `pair` | Show a new code to pair a phone or remote browser with the running app's remote control: its web addresses, pairing code and a QR code. |
 | `devices`, `pair-with ADDRESS CODE`, `send DEVICE [ID...] [--url URL]`, `unpair DEVICE` | Send to device (automation API): the MDMs the running app sends to and those found on the network; pair with another MDM's remote control with the code it shows; send it downloads of the list (a finished one as its file) or an address; unpair, on both sides. See [Send downloads to a phone or another computer](remote-control.md#send-downloads-to-a-phone-or-another-computer). |
 | `api on`, `api off` | Turn the running app's automation API on or off. |
@@ -158,7 +192,11 @@ Other programs can ask the running app what it is downloading, and pause, start,
 | Fields (besides `token`) | Answer |
 |---|---|
 | `{"query": "list"}` | Every download and the total speed: `{"downloads": [{"id", "file", "url", "path", "status", "size", "downloaded", "speed", "added", "category", "error"}], "speed": bytes per second, "queues": [{"name", "running", "ids"}], "categories": [{"key", "name"}], "free": bytes}`. `status` is `Queued`, `Downloading`, `Stopped`, `Complete` or `Error`; `size` is `null` while unknown; `error` (why it failed) is there only for a download in `Error`; `category` is a category's `key`; `free` is the free space where downloads go (`null` when unknown). Only while the API is on. |
-| `{"action": "pause", "ids": [3, 4]}` | Acts on downloads by id: `"pause"`, `"start"`, `"remove"` (file kept) or `"delete"` (file deleted too). Answers `{"done": [3], "skipped": [{"id": 4, "why": "not running"}]}`; a running download must be paused before it is removed or deleted. `"pause"` on a finished torrent being shared stops its sharing, as **Stop** does. Only while the API is on. |
+| `{"url": "https://…", "track": true, "silent": true}` | Adds a download and answers what became of it: `{"id": 7}`, `{"id": null, "pending": true}` while a window asks the user, or an error whose `code` is `duplicate` (with the `id`, `file` and `status` of the one there; `"again": true` adds it all the same), `video-page` (a video: with the `quality` the user set for programs), `unknown-queue`, `unknown-category`, `unsupported` or `bad-request`. `"into": "Name"` saves in a folder of that name inside the General category's; `"client": "Name"` says who asks. Works with the API off. Without `track`, an add answers `ok`. |
+| `{"action": "limit", "limit_kb": 2048}` | The Speed Limiter for each download, in KB per second; 0 turns it off. Only while the API is on. |
+| `{"action": "refresh", "ids": [3], "fresh_url": "https://…"}` | Goes on with a stopped or failed file from a new address. Answers as the actions below. Only while the API is on. |
+| `{"action": "start_queue", "at": "02:00"}` | Starts the queue once at that time. Only while the API is on. |
+| `{"action": "pause", "ids": [3, 4]}` | Acts on downloads by id: `"pause"`, `"start"`, `"remove"` (file kept) or `"delete"` (file deleted too; `{"code": "delete-off"}` unless **Options → Remote → Command line and agents... → Also delete downloaded files** is ticked). Answers `{"done": [3], "skipped": [{"id": 4, "why": "not running"}]}`; a running download must be paused before it is removed or deleted. `"pause"` on a finished torrent being shared stops its sharing, as **Stop** does. Only while the API is on. |
 | `{"action": "start_queue", "queue": "Main download queue"}` | Starts (or with `"stop_queue"`, stops) the queue of that name (a name from the list's `queues`; default: the main download queue). Answers `{"done": [], "skipped": []}`, or `{"error": …, "code": "unknown-queue"}`. Only while the API is on. |
 | `{"api": true}` / `{"api": false}` | Turns the API on or off: `{"api": true}`. |
 | `{"url": "https://…", "dir": "D:\\Files", "name": "a.zip", "silent": true}` | Adds a download, as the command line's `/d /p /f /n` do (`"later": true` is `/a`); `ok`. `"category"` (a key from the list's `categories`) puts it in that category's folder instead of the one its type picks; `"queue"` (a queue's name) is the queue it waits in with `"later"`. Also with the API off, like the command line. |

@@ -59,6 +59,9 @@
     <li><a href="#volume"><img src="img/card-volume.webp" width="480" height="300" alt=""><strong>Volume booster</strong><b>New in 1.6.6</b><span>Up to 600%</span></a></li>
     <li><a href="#right-click"><img src="img/card-right-click.webp" width="480" height="300" alt=""><strong>Right-click, download as</strong><b>New in 1.6.6</b><span>Pictures and whole pages</span></a></li>
     <li><a href="#terminal"><img src="img/card-terminal.webp" width="480" height="300" alt=""><strong>Short command and AI</strong><b>New in 1.6.7</b><span>From the terminal</span></a></li>
+    <li><a href="#my-pc"><img src="img/card-phone-connect.webp" width="480" height="300" alt=""><strong>Phone and PC together</strong><b>New in 1.6.8</b><span>Connect with one code</span></a></li>
+    <li><a href="#mp3"><img src="img/card-mp3.webp" width="480" height="300" alt=""><strong>Convert to MP3</strong><b>New in 1.6.8</b><span>Keep just the sound</span></a></li>
+    <li><a href="#why-slow"><img src="img/card-why-slow.webp" width="480" height="300" alt=""><strong>Why is it slow?</strong><b>New in 1.6.8</b><span>And what may help</span></a></li>
   </ul></nav></div>
 </header>
 
@@ -183,7 +186,7 @@
       <li><img src="img/android-add.webp" width="453" height="910" loading="lazy" alt="Add a link, a sheet over the downloads with a box for the address and a Paste button"><h3>Share a link to it</h3><p class="soft">In any app, share a link and choose MDM. Pick a video’s quality, or only its sound.</p></li>
       <li><img src="img/android-home.webp" width="453" height="910" loading="lazy" alt="The app's Home page: the speed, and how many downloads are running, unfinished, finished and failed"><h3>Everything on one page</h3><p class="soft">See your speed, free space and next scheduled queue.</p></li>
     </ul>
-    <ul class="also"><li><b>A browser inside.</b> It has tabs and private tabs, blocks ads, and hands downloads to MDM.</li><li><b>Torrents.</b> Open a magnet link or a torrent file and take only the files you want.</li><li><b>Queues.</b> Start them at night, even while MDM is closed.</li><li><b>Updates.</b> MDM finds a new version, checks it and opens Android’s installer.</li></ul>
+    <ul class="also"><li><b>A browser inside.</b> It has tabs and private tabs, blocks ads, and hands downloads to MDM.</li><li><b>Torrents.</b> Open a magnet link or a torrent file and take only the files you want.</li><li><b>Queues.</b> Start them at night, even while MDM is closed.</li><li><b>My PC.</b> See and control the PC’s downloads, and <a href="#my-pc">send links to it</a>.</li><li><b>Updates.</b> MDM finds a new version, checks it and opens Android’s installer.</li></ul>
   </div>
 </section>
 
@@ -215,7 +218,27 @@
   </div>
 </section>
 
-<section class="feat paper" id="new-167" aria-labelledby="h-167">
+<section class="feat paper" id="new-168" aria-labelledby="h-168">
+  <div class="in">
+    <h2 id="h-168">New in 1.6.8</h2>
+    <p class="lead">Your phone and PC work together, a video can become an MP3, and MDM can say why a download is slow.</p>
+    <figure class="row" id="my-pc">
+      <figcaption><h3>Phone and PC together</h3><p class="soft">Click <b>Phone</b> in the PC’s toolbar and follow three steps. On the phone, open Settings, My PC and type the code.</p><p class="soft">Then the Android app sends links to the PC, shows its downloads, and pauses or starts them. The PC can send downloads to the phone too. Both need 1.6.8 to connect. <a href="https://github.com/sspotter/MazeDownloadManager-releases/blob/main/docs/guide-send-to-phone.md">How to connect them</a>.</p></figcaption>
+      <div class="wide"><img class="win" src="img/phone-connect.webp" width="540" height="401" loading="lazy" alt="The Phone window, step 3 of 3: open MDM on the phone, then Settings, then My PC, tap HOME-PC and type the code shown"></div>
+    </figure>
+    <figure class="row" id="mp3">
+      <figcaption><h3>Convert to MP3</h3><p class="soft">Right-click a finished video, or several, and save the sound as an MP3. Choose the best quality, or 128 to 320 kbps. The video stays as it is.</p><p class="soft">It works in the Android app too.</p></figcaption>
+      <div class="wide"><img class="win" src="img/mp3.webp" width="402" height="352" loading="lazy" alt="The right-click menu of a finished video, with Convert to MP3 open: Best quality, 320, 256, 192 and 128 kbps"></div>
+    </figure>
+    <figure class="row" id="why-slow">
+      <figcaption><h3>Why is it slow?</h3><p class="soft">A download’s window can tell you what holds it back: a speed limit, a failing or busy server, or your other downloads. When a change may help, MDM offers to make it.</p></figcaption>
+      <div class="wide"><img class="win" src="img/why-slow.webp" width="546" height="461" loading="lazy" alt="Why is it slow? The server keeps failing, the trouble is at the site, and MDM offers to try 2 connections for this download"></div>
+    </figure>
+    <p class="soft" style="margin-top:3.5rem">This version also has many security fixes. <a href="https://github.com/sspotter/MazeDownloadManager-releases/blob/main/CHANGELOG.md">See everything that changed</a>.</p>
+  </div>
+</section>
+
+<section class="feat " id="new-167" aria-labelledby="h-167">
   <div class="in">
     <h2 id="h-167">New in 1.6.7</h2>
     <p class="lead">The Android app is now part of each release: <a href="download.html#android">get the APK</a>. The picture is the design the short command was built from, so small things may look different.</p>
@@ -226,7 +249,7 @@
   </div>
 </section>
 
-<section class="feat " id="new" aria-labelledby="h-new">
+<section class="feat paper" id="new" aria-labelledby="h-new">
   <div class="in">
     <h2 id="h-new">New in 1.6.6</h2>
     <p class="lead">Both are in the browser extension that comes with 1.6.6. The pictures are the designs they were built from, so small things may look different.</p>
@@ -251,7 +274,7 @@
 <footer class="foot dark">
   <div>
     <p>MazeDownloadManager is a modified version of <a href="https://github.com/anefzaoui/misterdownloadmanager">Mister Download Manager</a> by Ahmed Nefzaoui and contributors. It is free software under the <a href="https://github.com/sspotter/MazeDownloadManager-releases/blob/main/LICENSE">GPL, version 3 or later</a>, and every release comes with its full source code.</p>
-    <p>Except under “New in 1.6.7” and “New in 1.6.6”, the pictures are real screenshots of version 1.6.5. The Android ones show 1.6.7’s phone screens, taken on a PC. The files, the show and the web page in them are made up.</p>
+    <p>Except under “New in 1.6.7” and “New in 1.6.6”, the pictures are real screenshots of version 1.6.5. The Android ones show 1.6.7’s phone screens, taken on a PC, and those under “New in 1.6.8” were taken just before that release. The files, the show and the web page in them are made up.</p>
   </div>
   <ul>
     <li><a href="download.html">Download</a></li>

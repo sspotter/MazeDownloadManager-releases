@@ -202,7 +202,9 @@ pre code{background:none;padding:0;color:inherit;white-space:pre-wrap}
 .row.big>div img{max-height:none}
 .row p{margin-top:.8rem}
 .tall .row{margin-top:3rem}
-.also{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:2rem 3.5rem;margin-top:5.5rem;padding-top:2.6rem;border-top:2px solid #c4d1e8}
+.phones{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3rem;margin-top:4rem}
+.phones img{display:block;width:100%;max-width:19rem;height:auto;border:.55rem solid #14233f;border-radius:2rem;margin-bottom:1.6rem}
+.also{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:2rem 3.5rem;margin-top:5.5rem;padding-top:2.6rem;border-top:2px solid #c4d1e8}
 .also dt{font-weight:700;font-size:1.2rem}
 .also dd{margin-top:.35rem}
 .tag{font-weight:700;color:var(--navy)}
@@ -238,6 +240,7 @@ pre code{background:none;padding:0;color:inherit;white-space:pre-wrap}
 @media (max-width:40rem){
   :root{--g:1rem}
   body{font-size:1.0625rem}
+  .phones{grid-template-columns:minmax(0,1fr)}
   .nav{gap:1rem;padding-top:1.1rem}
   .row .wide{width:calc(100vw - 2*var(--g))}
   .feat{padding-block:5rem}

@@ -208,6 +208,10 @@ apps that work on text, such as Translate.
 
 **Redownload** downloads a file again from the start, one download at a time. A finished file stays as it is while the new copy comes in, and the new copy takes its place, under the same name, only once it is complete: if the new download fails or you stop it, you still have your file. If another program has the file open at that moment (on Windows), MDM keeps both, saves the new copy beside it with a number (`name (1).ext`) and tells you. Torrents, videos and image galleries don't have it: a torrent's **Recheck files** finds and fetches its damaged pieces, and a finished gallery's **Resume Download** fetches the files it is missing.
 
+## Convert to MP3
+
+Right-click a finished video (or several selected ones), open **Convert to MP3** and choose **Best quality**, **320**, **256**, **192** or **128 kbps**. MDM saves the video's sound as an MP3 in your Music folder and adds it to the list; the video stays as it is. The **Status** column shows how far it is, one video at a time, and **Stop Download** cancels it. A name already there gets a number (`name (1).mp3`). It works on MP4, M4V, MOV, MKV, WebM, FLV and TS files, with the ffmpeg MDM uses for videos; a video without sound is said to have none.
+
 ## Verify checksum
 
 Many sites publish a checksum next to the download. Right-click the download, choose **Verify checksum...** and paste it. MDM reads MD5, SHA-1, SHA-256, SHA-512 and CRC32. A finished file is checked at once; an unfinished one is checked when its download ends. MDM then says **The file matches** or **The file does NOT match**.

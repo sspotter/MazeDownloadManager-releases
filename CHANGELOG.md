@@ -3,6 +3,75 @@
 Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 `.github/workflows/release.yml`).
 
+## [1.6.8] - 2026-12-25
+
+### Added
+
+- **Why is it slow?**: a download's window says what holds it back, a speed limit, a failing or busy server or other downloads, and offers to change what may help. AI assistants and the command line can ask too, and change one download's connections or limit.
+- **Convert to MP3**: right-click a finished video, on a computer or a phone, to save its sound as an MP3. The video is kept.
+- **Phone in the toolbar**: connects a phone step by step (get the app, allow phones, type the
+  code), then lists the phones connected; the button counts them. An iPhone, or a phone without
+  the app, connects with its browser.
+- **My PC on the phone**: **Settings → My PC** in the Android app connects it to MDM on your PC
+  with one code. Then the phone sends the PC links, sees its downloads, pauses and starts them,
+  and gets the downloads the PC sends it.
+
+### Changed
+
+- **The publisher is Mazedm**: Windows shows that name in **Installed apps** and in the details of
+  MDM's programs.
+
+### Fixed
+
+- **Delete with files keeps another download's file**: two rows that point at one file no longer
+  lose it when one of them is deleted with its file.
+- **Long downloads keep their session's cookies**: a download that sees many short-lived cookies
+  no longer stops accepting new ones after the first thousand; expired and removed ones make room.
+
+### Security
+
+- **Android: a web page's link can't hand out MDM's private files**: a link in MDM's browser that
+  opens another app now loses the launch flags and file addresses a page wrote into it, and MDM
+  gives other apps access to files on shared storage only (not to its own private data); a file
+  shared to MDM must be a content address of another app.
+- **Download pages: only web addresses are opened**: "Open page" and "Refresh download address"
+  open a download's page only when it is an http or https address, so a page address saved in a
+  list can't hand a file or another program's link to the system.
+- **Torrent trackers: more network addresses refused**: tracker addresses in 6to4, Teredo,
+  local-use NAT64 and site-local ranges are checked like the others, and the answers of debrid
+  services and the sizes of remote archives are bounded.
+- **Compressed downloads: stopped before they fill the disk**: a download sent with a content
+  coding (gzip, brotli, zstd) that expands far beyond its size now stops when the disk is nearly
+  full, and Stop is heard while it expands.
+- **Archives: no program run from a relative PATH folder**: looking for 7-Zip or HatchZip, MDM
+  skips empty and relative entries of the PATH, so a program left in the folder MDM happens to
+  run in is never taken for them.
+- **Downloads: no password in the resume file**: an address with a password no longer saves it
+  in the `.mdm.json` file next to the download; it is given again when the download resumes.
+- **FTP: line breaks in an address are refused**: a user name, password or path with an encoded
+  line break no longer reaches the server as a command.
+- **Send to device: pairing proofs given in a safer order**: the device showing the code now
+  proves it holds the key only after the other one has, so the code can't be tested offline from
+  one request. Both devices must be on this release to pair.
+- **Browser extension: no looking at your network for a page**: a web page can no longer make
+  the extension fetch an address on your computer or local network (a router's page, a local
+  service) when it looks at the videos a page plays; the video button's file address is held to
+  the same rule.
+- **Click'n'Load: one site, one share**: a page that posts from many sub-domains of one site is
+  counted, queued and allowed to bring MDM's window up as that one site, with a limit on all
+  sites together, so it can't crowd out the questions about other sites.
+- **Magnet links and .torrent files: only the link is read**: a link or file handed to MDM by
+  the system (a magnet or .torrent association) no longer lets the rest of the command line set
+  an address, folder or name; and the channel's token now comes from the system's random numbers.
+- **Crash relay and lab server: stricter limits**: the relay stops reading a report at its size
+  limit even when none was announced, and the lab server's file route refuses names that start
+  with a separator.
+- **Crash reports: no logins or tokens from addresses in the log**: the log lines a crash report
+  carries lose the login and the query of any web address, and your home folder is hidden
+  whatever its letter case.
+- **Pairing two MDMs is safer**: the last step of a pairing goes only to the device that just
+  proved it knows the code.
+
 ## [1.6.7] - 2026-12-25
 
 ### Added

@@ -713,6 +713,15 @@
             "null"
           ]
         },
+        "connections": {
+          "description": "With the action `tune`: this many connections for the download, 0 for the number the\nsettings give.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
         "cookie_jar": {
           "description": "From the browser: its cookies, each with the domain, path and flags the browser keeps\nfor it. For a video, yt-dlp's cookie file: yt-dlp may ask another host than the page's (a\nYouTube Music page is looked up on www.youtube.com), and a cookie of `.youtube.com` goes\nthere too. For a file (#1540), those of every host its download went through in the\nbrowser (its address, its redirects, `final_url`), partitioned (CHIPS) ones of its page\nincluded: the download's cookie jar sends each to the hosts it belongs to, never to\nanother. An older extension sends `cookies` only.",
           "items": {
@@ -815,7 +824,7 @@
           "type": "boolean"
         },
         "limit_kb": {
-          "description": "With the action `limit`: the Speed Limiter for each download, in KB per second; 0 turns\nit off.",
+          "description": "With the action `limit`: the Speed Limiter for each download, in KB per second; 0 turns\nit off. With `tune`: the one download's own limit; 0 takes it off.",
           "format": "uint64",
           "minimum": 0,
           "type": [
@@ -1232,6 +1241,179 @@
         "id",
         "why"
       ],
+      "type": "object"
+    },
+    "SpeedAnswer": {
+      "description": "`{\"query\": \"speed\", \"ids\": [id]}`: why a download has the speed it has. Its server is named\nwithout the address, and no log line is quoted.",
+      "properties": {
+        "cause": {
+          "description": "`speed_limit`, `server_failing` (5xx answers), `server_busy` (429 or 503),\n`connection_lost`, `server_connection_cap`, `other_downloads`, `torrent_peers`,\n`few_connections` (no error found: more connections may help) or `server_or_line` (no\nerror found, nothing left to change).",
+          "type": "string"
+        },
+        "connections": {
+          "description": "Its connections now, and the most it may have; null where it has no such number.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "connections_lost": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "file": {
+          "type": "string"
+        },
+        "host": {
+          "description": "The server's name.",
+          "type": "string"
+        },
+        "id": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "limit_kb": {
+          "description": "The limit it runs under, KB per second.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "limit_shared": {
+          "description": "That limit is shared by all downloads (`tune` doesn't change it).",
+          "type": "boolean"
+        },
+        "max_connections": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "others": {
+          "description": "What the other downloads take together, bytes per second.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rtt_ms": {
+          "description": "The server's answer time in milliseconds, when known.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "running": {
+          "type": "boolean"
+        },
+        "server_busy": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "server_failing": {
+          "description": "Answers in the last ten minutes of its log: failing (5xx), busy (429, 503), and\nconnections lost.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "speed": {
+          "description": "Bytes per second: now while it runs, else on average until it stopped.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "status": {
+          "description": "The last error status the server answered.",
+          "format": "uint16",
+          "maximum": 65535,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "try_connections": {
+          "description": "The number of connections worth trying (`tune`), when one is.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "file",
+        "running",
+        "speed",
+        "host",
+        "cause",
+        "limit_shared",
+        "server_failing",
+        "server_busy",
+        "connections_lost",
+        "others"
+      ],
+      "type": "object"
+    },
+    "TuneAnswer": {
+      "description": "`{\"action\": \"tune\", \"ids\": [id], \"connections\": …, \"limit_kb\": …}`: what it had, to put it\nback (null: send 0), and what it has now.",
+      "properties": {
+        "id": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "now": {
+          "$ref": "#/$defs/Tuning"
+        },
+        "starts_again": {
+          "description": "A running video starts again with it, keeping what it has.",
+          "type": "boolean"
+        },
+        "was": {
+          "$ref": "#/$defs/Tuning"
+        }
+      },
+      "required": [
+        "id",
+        "was",
+        "now",
+        "starts_again"
+      ],
+      "type": "object"
+    },
+    "Tuning": {
+      "description": "A download's own settings that change its speed: null for the ones the settings give it.",
+      "properties": {
+        "connections": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "limit_kb": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
       "type": "object"
     },
     "VideoChoice": {

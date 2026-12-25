@@ -21,6 +21,8 @@ The assistant starts the server itself; you only tell the assistant where it is,
 | `list_page_files` | Lists the files a web page links to, all or only some types ("all the PDFs on this page"). |
 | `list_videos` | Lists a playlist's or channel's videos, for you to say which ones. |
 | `retry_download` | Tries a failed download again, or goes on with it from a new address of the same file. |
+| `explain_speed` | Says why a download is slow: a limit, its server failing or busy, other downloads, or nothing found. |
+| `tune_download` | Changes one download's number of connections or its own speed limit, and says what it had, to put it back. |
 | `set_speed_limit` | Limits the speed of each download, or takes the limit off. |
 | `pause_downloads` | Pauses running downloads. |
 | `resume_downloads` | Starts or resumes stopped, queued or failed downloads. |

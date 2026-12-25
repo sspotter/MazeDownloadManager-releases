@@ -25,6 +25,7 @@ The buttons:
 
 - **Pause** stops the download and keeps what it has; **Resume** continues it.
 - **Stop and keep** takes **Pause**'s place for a download that may never end by itself: an internet radio, a camera feed, any server that sends no size and can't resume (**Resume capability: No**). Pausing it would throw away what arrived; **Stop and keep** ends it there and keeps what arrived as a finished file, in its folder and listed as **Complete**. See [Downloads that never end](#downloads-that-never-end).
+- **Why is it slow?** says what holds the download back: a speed limit, a server that fails or is busy, other downloads, or nothing MDM can see. When a change may help (fewer or more connections, a limit taken off), it asks whether to make it. It comes once the download has some data.
 - **Cancel** stops the download and closes the window. The download stays in the list and can be resumed.
 - Closing the window with its close box keeps the download running.
 - **Hide to the notification area** (a short dash with an arrow down to the corner; on Windows in
@@ -223,7 +224,7 @@ In the download's progress window, open the **Speed Limiter** tab:
 
 A video or a gallery takes a limit of its own the same way. For a torrent, the limit is that torrent's alone; the others keep theirs. A torrent can't be held under 16 KBytes/sec: a lower limit gives it 16.
 
-The same tab has the download's **Number of connections**, for a site that refuses many connections or slows down with them. A new number takes effect at once, while it downloads: lowered, the extra connections close as soon as they have written what they received, and the others take over the rest of their parts, so nothing is downloaded twice or lost; raised, more connections open, as many as the server is known to allow. The progress window's connections table says **Closed** on the ones that closed, and the download's log says when. The number stays with the download (its **Properties → Connection...** shows it), so it goes on with it after a pause, a restart of MDM too. A torrent, a video or a gallery has no such number here.
+The same tab has the download's **Number of connections**, for a site that refuses many connections or slows down with them. A new number takes effect at once, while it downloads: lowered, the extra connections close as soon as they have written what they received, and the others take over the rest of their parts, so nothing is downloaded twice or lost; raised, more connections open, as many as the server is known to allow. The progress window's connections table says **Closed** on the ones that closed, and the download's log says when. The number stays with the download (its **Properties → Connection...** shows it), so it goes on with it after a pause, a restart of MDM too. A torrent, a video or a gallery has no such number here; **Why is it slow?** can change a video's, which then starts again from what it has.
 
 > Some servers drop the connection when the speed is very low. Avoid a tight limit for servers that can't resume (**Resume capability: No**).
 

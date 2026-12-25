@@ -10,6 +10,8 @@ The **Remote** page of **Options** lets your phone or another computer at home c
 <a id="remote-control"></a>
 
 ## Control MDM from my phone
+**Phone** in the main window's toolbar does all of this step by step. The same by hand:
+
 **Let phones and computers on the local network control MDM** is off by default. Ticked, and after **OK**, a phone's or another computer's browser on your network opens MDM's page to add links, magnets and torrents, and to watch, pause and remove downloads.
 
 1. Tick **Let phones and computers on the local network control MDM** and click **OK**.

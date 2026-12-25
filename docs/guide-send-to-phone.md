@@ -2,7 +2,15 @@
 
 [← Back to docs index](README.md)
 
-Both use MDM's remote control, which is off until you turn it on and listens only on your local network. To control MDM from your phone, tick **Let phones and computers on the local network control MDM** in **Options → Remote**, click **Pair a device...** and scan the QR code with the phone. To send a download to a phone running MDM, pair it in **Options → Remote → Send to devices...**, then right-click the download → **Send to**.
+Click **Phone** in MDM's toolbar and follow its three steps. With MDM's Android app, one code does both: the phone sees and controls the PC's downloads, and on the PC you right-click a download → **Send to** and the phone's name. An iPhone, or a phone without the app, controls MDM from its browser. Nothing listens until you allow phones, and only on your local network.
+
+## Connect MDM's Android app
+
+1. On the PC, click **Phone** in the toolbar. **Get the app** shows a QR code of the Download page: scan it, install the app, then click **It's installed**.
+2. Tick **Allow phones on this network** and click **Next**. If Windows asks about networks, allow private networks.
+3. On the phone, on the same Wi-Fi, open MDM → **Settings** → **My PC**, tap the PC's name and type the code the PC shows.
+
+The window then lists **Your phones**; **Remove** disconnects one.
 
 ## Control MDM from your phone's browser
 

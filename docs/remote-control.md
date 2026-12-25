@@ -11,6 +11,11 @@ cable), never on an address the internet can reach.
 
 ![Options, Remote](images/options-remote.webp)
 
+The quickest way is **Phone** in the toolbar: it goes step by step through getting the Android app,
+letting phones in and typing the code, and then lists **Your phones**. The app connects from its
+**Settings → My PC** ([MDM on Android](android.md#connect-it-to-your-pc)); an iPhone, or a phone
+without the app, uses its browser, as below.
+
 ## Turn it on
 
 1. **Options → Remote**.
@@ -108,7 +113,9 @@ is sent and MDM says so; pair again only if you trust it. A device that moved to
 
 **What a pairing allows:** another MDM paired this way may say what it is, add a download (with
 what its request needs) and hand over files, nothing else: it can't list, pause or remove your
-downloads. A phone's browser or the browser add-on keeps what it always had (list, add an
+downloads. The Android app connected from **My PC** may also see the PC's list, pause and start
+downloads, but not remove them; it asks for that when it pairs, and the devices paired before keep
+what they had. A phone's browser or the browser add-on keeps what it always had (list, add an
 address, pause, start, remove, queues) and can't hand over files.
 
 **Unpairing:** select the device in **Send to devices...** and click **Remove**: it is
@@ -183,13 +190,17 @@ Another MDM pairs with SPAKE2 (Ed25519 group, RustCrypto's `spake2`) over the co
 1. `POST /api/pair/spake` `{msg, fp, name}`: the sender's SPAKE2 message (`A`, identities
    `mdm-send-to-device sender` / `receiver`), its own certificate's SHA-256 and its name. Paced and
    counted as a typed code (one try a second, five per address, twenty in all). Answered
-   `{session, msg, proof, left}`: the receiver's message (`B`) and its proof, HMAC-SHA256 under
-   the key of `mdm-pair-v1`, the role, both messages, the receiver's certificate's SHA-256 (as it
-   serves it) and the sender's, each with its length.
-2. The sender checks that proof with the certificate it saw on this connection: a wrong code or
-   another certificate (a relay's) fails here, and it stops. Then `POST /api/pair/confirm`
-   `{session, proof}` with its own proof (role `sender`); the receiver checks it the same way and
-   answers `{token, id, name}`. The sender pins the certificate.
+   `{session, msg, left}`: the receiver's message (`B`). It gives no proof yet: a proof handed to
+   an unauthenticated sender could be tested against every code offline.
+2. The sender finishes the exchange and `POST /api/pair/confirm` `{session, proof, control?}` with
+   its own proof: HMAC-SHA256 under the key of `mdm-pair-v2`, the role (`sender`), both messages,
+   the receiver's certificate's SHA-256 (the one it saw on this connection) and its own, each with
+   its length, over a connection that takes that certificate only. The receiver checks it; a wrong
+   one is refused (`403 wrong-code`) and the try is spent.
+3. Only then the receiver answers `{token, id, name, control, proof}` with its own proof (role
+   `receiver`, over what it serves). The sender checks it before keeping the token or pinning: a
+   relay's certificate fails here. `control: true` (the Android app's My PC) also asks for `GET
+   /api/list`, `POST /api/act` with `pause` and `start`, and `POST /api/back`.
 
 A pairing link's `#pair=<code>&fp=<sha256 hex>` (the QR code) gives the pin before the first
 connection. A token from this pairing is another MDM's: `GET /api/about`, `POST /api/add`,
@@ -200,6 +211,7 @@ connection. A token from this pairing is another MDM's: `GET /api/about`, `POST 
 |---|---|
 | `GET /api/about` | `{name, edition, version, protocol, id}`: `edition` is `full` or `play` (an unknown one is taken as the strictest), `id` the install's id (said to paired MDMs only) |
 | `POST /api/add` | `{url, start, referer?, cookies?, user_agent?, name?}`; a Play edition answers `403` `edition-refuses` (with `site`) for YouTube's addresses |
+| `POST /api/back` | `{token, port}` from a phone paired with `control`: the PC may send it downloads with that token, on that port. The PC keeps it once the phone answers at the address it asks from, with the certificate it paired with (`502` `no-way-back`); `{}` takes it back |
 | `POST /api/file` | `{name, size, sha256, url?}` starts a file handover, or goes on with one: `{id, at}`, `at` the bytes it holds; `url` the address it came from, for its mark; `507` `no-space`, `429` `too-many-files` (eight at once per device) |
 | `PUT /api/file/<id>?at=<n>` | one piece (at most 4 MB) at length `n`: `{at}`; `409` `wrong-offset` with its own `at` |
 | `POST /api/file/<id>/done` | checked by its SHA-256 and placed: the list's answer (`{id}`); `409` `short`, `422` `checksum-mismatch` (sent again from the start) |
@@ -211,12 +223,12 @@ after a restart of either side; one left a week is removed with its part file.
 
 The Android app's side runs on the same code: the phone runs this same remote control.
 
-- **Phone → computer:** the phone pairs with a computer's remote control by scanning its QR
-  code (the pin comes with it), then **Send to ▸ <computer>** on a download, or on a link shared
-  to MDM, sends the address with its cookies, Referer and name through `POST /api/add`.
-- **Computer → phone:** the phone's remote control listens while the app's download service
-  runs; its **Pair a device...** shows the code, typed on the computer. Android may stop a
-  background app's network: the computer then says the device doesn't answer.
+- **Phone → computer:** the phone pairs from **Settings → My PC** with the code the computer's
+  **Phone** window shows, then **Send to ▸ <computer>** on a download sends the address with its
+  cookies, Referer and name through `POST /api/add`.
+- **Computer → phone:** no second code: after pairing, the phone gives the computer the way back
+  (`POST /api/back`) while **Get downloads from this PC** is on, and only then listens. Android may
+  stop a background app's network: the computer then says the device doesn't answer.
 - **The Play edition** answers `edition: play` and refuses YouTube's addresses at `POST
   /api/add`, as the app's own gate does for addresses typed or shared on the phone; files handed
   over are what it receives instead.

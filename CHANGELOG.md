@@ -3,6 +3,40 @@
 Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 `.github/workflows/release.yml`).
 
+## [1.7.0] - 2026-12-26
+
+### Added
+
+- **Six more things for your AI assistant:** wait until downloads finish, find one by a question or the words inside it, look into a ZIP, read your statistics, send a download, a link or a note to your phone, and sort by your own rules. A sorting is shown first and nothing moves until you agree.
+- **Play on TV:** a downloaded video plays on a Chromecast or a TV in your home (DLNA), with its subtitles where the TV can show them.
+- **Travel pack:** choose videos and the space you have; MDM makes them smaller for the phone and sends them there.
+- **My year:** a card with what you downloaded in a year, made on your PC from its own statistics, to keep as a picture.
+- **Cut a clip:** take a part of a downloaded video, small enough for a chat if you like, with its subtitles, and send it to your phone or keep it in the list.
+- **A copy of the browser extension**: "Add the extension" can save the extension as a zip, or unpack it in a folder of your choice, ready for the browser's "Load unpacked". It works without the internet and always matches the installed version. Each release also has it as `extension.zip`.
+- **Sorting rules:** finished downloads can move to a folder and take a new name by type, name and site. MDM shows what would move first, never replaces a file, and the last sorting can be undone.
+- **Library:** films, series, courses, books and music among your downloads, with covers and what you began. A course shows its lessons, your progress and notes with their time.
+- **Find in my downloads:** ask in plain words ("video bigger than 1 GB from last week"), and, if you turn it on, search the text inside documents, archives, subtitles and scanned pictures. It all happens on your PC, and one button forgets the texts kept for it.
+- **Watching:** MDM looks at a page now and then and tells you when it has a new file, when its text changes or when an address works again. It downloads nothing by itself.
+- **Page to e-book:** an article, or a story with all its chapters, as an EPUB with pictures and contents, without menus and advertisements.
+- **Copies of the same video:** finds videos downloaded twice by title and length, and shows the best of each. The others are deleted only when you say so.
+- **Preview** in Download File Info plays the first minute of a video before you download it.
+- **Night plan:** big files saved for later or waiting in a queue download in the hours you choose, with a chart of how fast each hour was in the last 60 days. It can wake the computer. What you start by hand never waits.
+- **Scan:** photograph a paper with the phone; MDM cuts it out, straightens it and sends the pages to the PC as one PDF. A QR code is read instead.
+- **Phone in File Explorer (Windows):** the phone's photos and downloads open as a folder on the PC, to look at and copy. Windows copies files up to about 50 MB this way.
+- **Download on the PC:** the phone's Add a link sheet can give the download to your PC, with or without your login on that site. The login of banks, mail, accounts and password managers is never sent.
+- **Photo backup:** the phone copies its new photos and videos to your PC while MDM is open on it, into a folder for each month, and can then offer to free the space. The PC can let phones in for it at an hour you choose.
+- **Guest drop:** a visitor scans a code and sends you files from their phone's browser, with no app. The code works once, for five minutes, you accept each file, and they see nothing else of your PC. The files go to `Downloads\From guests`.
+- **Answer from the phone:** the questions MDM waits with (start this download, try a failed one again, accept a guest's file) can be answered on a connected phone, if you allow it. Passwords and warnings about dangerous files stay on the PC.
+- **The phone as a remote control:** volume, play and pause, lock, sleep and shut down, each allowed phone by phone (What my phones may do) and all off at first. Sleep and shut down can be cancelled for one minute.
+- **Undo a delete:** a bar with Undo after each delete, and a list of the downloads deleted in the last 30 days, with their files when those would have gone to the Recycle Bin (Downloads → More tools → Deleted downloads). A file you delete for good is never kept.
+- **Send to phone:** files, folders and links wait on the PC until the phone comes for them, each once (Downloads → More tools → Send to phone). On Windows a drop zone can appear at the edge of the screen while you drag something.
+- **Android's Share menu asks where a link goes:** download it on the phone, download it on the PC, or keep it as a note there. Photos and other files shared to MDM go to the PC.
+- **Share notes, files and folders between the PC and the phone.** Downloads → More tools → Shared with the phone: write a note or paste a link on either side, then copy it, save it as text, open it or download it on the other. Add files or whole folders on the PC and the phone copies them; send the phone's files and folders to `Downloads\From phone`. Nothing opens by itself, the phone can't change what the PC shares, and a note written while the PC is away goes as soon as it is back. A phone connected before this version needs allowing once.
+
+### Changed
+
+- **The phone's connection closes by itself** after 15 minutes without a phone using it, so nothing stays open all day. The Phone window opens it again.
+
 ## [1.6.8] - 2026-12-25
 
 ### Added

@@ -22,6 +22,12 @@ The assistant starts the server itself; you only tell the assistant where it is,
 | `list_videos` | Lists a playlist's or channel's videos, for you to say which ones. |
 | `retry_download` | Tries a failed download again, or goes on with it from a new address of the same file. |
 | `explain_speed` | Says why a download is slow: a limit, its server failing or busy, other downloads, or nothing found. |
+| `wait_for_downloads` | Waits until the downloads you mean have ended, and says how they did. |
+| `search_downloads` | Finds a download by a question ("PDF from last month"), and by the words inside your files if you turned that on in **Find in my downloads**. |
+| `look_in_zip` | Lists the files in a finished ZIP without unpacking it. |
+| `download_statistics` | Says how much you downloaded today, in 7 or 30 days, this year or ever, from MDM's own statistics. |
+| `send_to_phone` | Sends your connected phone a finished download, a link or a note. It can't send any other file of your computer. |
+| `sort_downloads` | Shows what your own sorting rules would move. Nothing moves until you agree; no file is replaced, and **Sorting rules** can undo it. |
 | `tune_download` | Changes one download's number of connections or its own speed limit, and says what it had, to put it back. |
 | `set_speed_limit` | Limits the speed of each download, or takes the limit off. |
 | `pause_downloads` | Pauses running downloads. |
@@ -41,7 +47,7 @@ MDM's list says who added each download: the **Added by** column (right-click th
 | In the window | What the assistant can do |
 |---|---|
 | Nothing ticked (the default) | Add downloads, and read a page's or a playlist's links. |
-| **See the downloads, and pause, start or remove them** | Also list your downloads and act on them. This is MDM's automation API, which `mazedownloadmanager-cli api on` turns on too. |
+| **See the downloads, and pause, start or remove them** | Also list your downloads and act on them, search and sort them, read the statistics and send to your phone. This is MDM's automation API, which `mazedownloadmanager-cli api on` turns on too. |
 | **Also delete downloaded files** | Also delete files from the disk. Only this window turns it on. |
 
 These hold for every program that uses MDM's local channel, the command line too: MDM can't tell one from another. An assistant that may also run commands in your terminal can do there whatever you can.

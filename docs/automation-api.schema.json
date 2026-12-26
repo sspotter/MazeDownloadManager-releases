@@ -1045,6 +1045,13 @@
           "description": "`/startup` (beyond IDM): started with the session (Options → General → Launch on\nstartup, or the installer's \"Start when Windows starts\", #226): MDM starts in the\nnotification area, its window hidden. Changes nothing in a running app.",
           "type": "boolean"
         },
+        "text": {
+          "description": "Automation API: what `query` or `action` is about: the period of `\"statistics\"` (today,\nweek, month, year, all), the words of `\"find\"`, the plan of `\"sort\"` (from\n`\"sort_plan\"`), the note of `\"to_phone\"`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "token": {
           "description": "The `token` from ipc.json (it changes at every start of the app).",
           "type": "string"
